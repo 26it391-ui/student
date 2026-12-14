@@ -1,0 +1,3557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b3d">
+<meta name="description" content="Smart Student Portal for aptitude, coding, interview and campus placement preparation.">
+<title>Smart Student Portal | Student Success Hub</title>
+
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS & THEME VARIABLES
+   ========================================================================== */
+:root {
+  --bg: #f3f6fc;
+  --surface: #ffffff;
+  --surface-alt: #f8faff;
+  --surface-hover: #eef4ff;
+  --sidebar-bg: #ffffff;
+  --ink: #13203b;
+  --ink-secondary: #485673;
+  --muted: #76849e;
+  --line: #e4eaf5;
+  --primary: #3567f6;
+  --primary-dark: #224fd1;
+  --primary-soft: #eaf0ff;
+  --accent: #06b6d4;
+  --success: #10b981;
+  --success-soft: #e6f9f2;
+  --warning: #f59e0b;
+  --warning-soft: #fef6e6;
+  --danger: #ef4444;
+  --danger-soft: #feecec;
+  --purple: #8b5cf6;
+  --purple-soft: #f2ecff;
+  --shadow-sm: 0 2px 8px rgba(16, 32, 68, 0.05);
+  --shadow-md: 0 10px 30px rgba(16, 32, 68, 0.08);
+  --shadow-lg: 0 22px 50px rgba(16, 32, 68, 0.14);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --sidebar-w: 260px;
+  --topbar-h: 68px;
+}
+
+/* Royal Blue Theme */
+body.theme-blue {
+  --bg: #e8f0fe;
+  --surface: #ffffff;
+  --surface-alt: #f1f6ff;
+  --surface-hover: #e1ecff;
+  --sidebar-bg: #f7faff;
+  --line: #cdddfb;
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --primary-soft: #dbeafe;
+}
+
+/* Dark Slate Theme */
+body.theme-dark {
+  --bg: #0b1120;
+  --surface: #131c31;
+  --surface-alt: #19243e;
+  --surface-hover: #213052;
+  --sidebar-bg: #0f172a;
+  --ink: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --line: #24324f;
+  --primary: #4f7df9;
+  --primary-dark: #3b66e0;
+  --primary-soft: rgba(79, 125, 249, 0.16);
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --purple-soft: rgba(139, 92, 246, 0.16);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   2. RESET & BASE STYLES
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  transition: background 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+button {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 4px 12px rgba(53, 103, 246, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 6px 16px rgba(53, 103, 246, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button.btn-secondary {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+button.btn-secondary:hover {
+  background: var(--surface-hover);
+  filter: none;
+}
+
+button.btn-success {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+button.btn-warning {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #13203b;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+}
+
+button.btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  box-shadow: none;
+}
+
+button.btn-sm {
+  padding: 7px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  margin: 6px 0 12px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   3. TOAST NOTIFICATION BANNER (Replaces alert)
+   ========================================================================== */
+#toastContainer {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 340px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--primary);
+  padding: 13px 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideInToast 0.28s ease forwards;
+  pointer-events: auto;
+}
+
+.toast.success { border-left-color: var(--success); }
+.toast.warning { border-left-color: var(--warning); }
+.toast.danger { border-left-color: var(--danger); }
+
+@keyframes slideInToast {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ==========================================================================
+   4. LOGIN / DEMO ACCESS PAGE
+   ========================================================================== */
+#loginPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 12% 18%, #3b82f6 0%, transparent 32%),
+              radial-gradient(circle at 88% 85%, #06b6d4 0%, transparent 30%),
+              linear-gradient(135deg, #0c1738 0%, #1c3a8a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.97);
+  color: #13203b;
+  padding: 40px 36px;
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(5, 14, 42, 0.55);
+  position: relative;
+  z-index: 2;
+}
+
+.login-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eaf0ff;
+  color: #2554d9;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 99px;
+  margin-bottom: 14px;
+}
+
+.login-card h1 {
+  font-size: 27px;
+  letter-spacing: -0.6px;
+  color: #0f1c3f;
+  margin-bottom: 6px;
+}
+
+.login-subtitle {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.login-card input {
+  background: #f8faff;
+  color: #13203b;
+  border-color: #dce4f2;
+}
+
+.login-card label {
+  color: #334155;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.login-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   5. PORTAL SHELL: SIDEBAR & TOP STATUS BAR
+   ========================================================================== */
+#portalPage {
+  display: none;
+  min-height: 100vh;
+}
+
+.portal-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  z-index: 600;
+  transition: width 0.25s ease, transform 0.25s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+body.sidebar-collapsed .portal-sidebar {
+  width: 78px;
+}
+
+.sidebar-brand {
+  padding: 18px 18px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: var(--topbar-h);
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  overflow: hidden;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.brand-text h2 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+
+.brand-text small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+body.sidebar-collapsed .brand-text,
+body.sidebar-collapsed .nav-label,
+body.sidebar-collapsed .sidebar-xp-box,
+body.sidebar-collapsed .nav-group-label {
+  display: none;
+}
+
+.collapse-btn {
+  background: var(--surface-alt);
+  color: var(--ink-secondary);
+  border: 1px solid var(--line);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nav-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  padding: 10px 10px 4px;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.18s, color 0.18s;
+  white-space: nowrap;
+}
+
+.sidebar-nav a:hover {
+  background: var(--surface-hover);
+  color: var(--primary);
+}
+
+.sidebar-nav a[aria-current="page"] {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.nav-ico {
+  width: 22px;
+  text-align: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar-xp-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.xp-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.xp-bar-track {
+  height: 6px;
+  background: var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+/* Main Workspace Wrapper */
+.portal-main {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.25s ease;
+}
+
+body.sidebar-collapsed .portal-main {
+  margin-left: 78px;
+}
+
+/* Top Status Bar */
+.top-status-bar {
+  position: sticky;
+  top: 0;
+  z-index: 450;
+  height: var(--topbar-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  max-width: 460px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 8px 11px;
+  box-shadow: none;
+}
+
+.quick-search-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.quick-search-wrap input {
+  margin: 0;
+  padding: 9px 14px 9px 36px;
+  font-size: 13px;
+  border-radius: 99px;
+  background: var(--surface-alt);
+}
+
+.quick-search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.quick-search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  max-height: 260px;
+  overflow-y: auto;
+  display: none;
+  z-index: 700;
+}
+
+.quick-search-results.open {
+  display: block;
+}
+
+.search-result-item {
+  padding: 10px 14px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover {
+  background: var(--surface-hover);
+}
+
+.topbar-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--ink-secondary);
+}
+
+.status-pill.streak {
+  background: var(--warning-soft);
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+body.theme-dark .status-pill.streak {
+  color: #fbbf24;
+}
+
+.status-pill.xp {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: rgba(53, 103, 246, 0.25);
+}
+
+/* ==========================================================================
+   6. VIEW SECTIONS, CARDS & PANELS
+   ========================================================================== */
+.portal-content {
+  padding: 26px 28px 50px;
+  flex: 1;
+}
+
+.portal-view {
+  max-width: 1220px;
+  margin: 0 auto;
+  animation: fadeView 0.22s ease;
+}
+
+.portal-view-hidden {
+  display: none !important;
+}
+
+@keyframes fadeView {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: var(--primary);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.section-title {
+  font-size: clamp(22px, 2.8vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: var(--ink);
+}
+
+.section-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 3px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 22px;
+}
+
+.panel h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+
+.card h3 {
+  font-size: 16.5px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   7. HERO SECTION (HOME)
+   ========================================================================== */
+.hero-banner {
+  background: linear-gradient(120deg, #0f1d45 0%, #1e429f 55%, #2563eb 100%);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 46px 40px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  right: -60px;
+  top: -110px;
+  border-radius: 50%;
+  border: 42px solid rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.hero-banner h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -1px;
+  max-width: 680px;
+  margin-bottom: 14px;
+}
+
+.hero-banner p {
+  color: #dbeafe;
+  font-size: 15.5px;
+  max-width: 600px;
+  margin-bottom: 24px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   8. STUDY PROGRESS DASHBOARD & POMODORO TIMER
+   ========================================================================== */
+.dash-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.kpi-icon.blue { background: var(--primary-soft); color: var(--primary); }
+.kpi-icon.green { background: var(--success-soft); color: var(--success); }
+.kpi-icon.purple { background: var(--purple-soft); color: var(--purple); }
+.kpi-icon.amber { background: var(--warning-soft); color: var(--warning); }
+
+.kpi-card strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.kpi-card small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dash-split-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+/* Pomodoro & Daily Goal Row */
+.focus-goal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.pomodoro-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pomo-mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pomo-tab {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--ink-secondary);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.pomo-tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.pomo-display {
+  font-size: 44px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+  color: var(--ink);
+  margin: 6px 0 14px;
+}
+
+.pomo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Daily Goal Ring */
+.goal-ring-wrap {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 8px;
+}
+
+.goal-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: conic-gradient(var(--primary) 0%, var(--line) 0%);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.goal-ring-inner {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.goal-ring-inner strong {
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.goal-ring-inner span {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+/* Bar Charts */
+.bar-chart {
+  height: 190px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 6px 0;
+}
+
+.bar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.bar-val {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.bar-track {
+  height: 130px;
+  width: min(72%, 40px);
+  background: var(--surface-alt);
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 100%;
+  border-radius: 8px 8px 0 0;
+  min-height: 4px;
+  transition: height 0.35s ease;
+}
+
+.bar-item small {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 7px 0;
+  white-space: nowrap;
+}
+
+/* Category Breakdown */
+.cat-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.cat-row-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cat-bar-bg {
+  height: 9px;
+  background: var(--surface-alt);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.cat-bar-fg {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+/* Session History List */
+.session-history-list {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.session-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.badge-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   9. APTITUDE & CODING QUIZZES + CODE SANDBOX
+   ========================================================================== */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pill-btn {
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  background: var(--surface-alt);
+  color: var(--ink-secondary);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.pill-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.quiz-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.quiz-question-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--primary);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.quiz-q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+}
+
+.quiz-option-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background 0.15s;
+}
+
+.quiz-option-label:hover {
+  background: var(--surface-hover);
+}
+
+.quiz-option-label input[type="radio"] {
+  width: auto;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.explanation-box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+}
+
+.explanation-box.show {
+  display: block;
+}
+
+.explanation-box.correct {
+  background: var(--success-soft);
+  color: #059669;
+}
+
+.explanation-box.wrong {
+  background: var(--danger-soft);
+  color: #dc2626;
+}
+
+/* Interactive Code Sandbox */
+.sandbox-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.code-editor-area {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  min-height: 190px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 14px;
+  resize: vertical;
+}
+
+.code-console-output {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  min-height: 190px;
+  max-height: 260px;
+  overflow-y: auto;
+  background: #090d16;
+  color: #34d399;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 14px;
+  white-space: pre-wrap;
+}
+
+/* ==========================================================================
+   10. TECHNICAL SKILLS: 3D FLIP FLASHCARDS & CHECKLIST
+   ========================================================================== */
+.flashcard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.flashcard {
+  perspective: 1000px;
+  height: 190px;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front, .flashcard-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.flashcard-front {
+  background: var(--surface);
+}
+
+.flashcard-back {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #ffffff;
+  transform: rotateY(180deg);
+}
+
+.syllabus-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.checklist-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--success);
+}
+
+.checklist-item.done {
+  background: var(--success-soft);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+/* ==========================================================================
+   11. RESUME BUILDER (SPLIT SCREEN & PRINT STYLES)
+   ========================================================================== */
+.resume-builder-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.resume-sheet {
+  background: #ffffff;
+  color: #1e293b;
+  padding: 34px 36px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  box-shadow: var(--shadow-md);
+  --resume-accent: #2563eb;
+}
+
+.resume-sheet-header {
+  border-bottom: 2.5px solid var(--resume-accent);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.resume-sheet-header h2 {
+  font-size: 24px;
+  color: #0f172a;
+  letter-spacing: -0.4px;
+}
+
+.resume-sheet-role {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--resume-accent);
+  margin: 2px 0 6px;
+}
+
+.resume-sheet-contact {
+  font-size: 12px;
+  color: #475569;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.resume-sec {
+  margin-bottom: 14px;
+}
+
+.resume-sec h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--resume-accent);
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 4px;
+  margin-bottom: 7px;
+}
+
+.resume-sec p {
+  font-size: 13px;
+  color: #334155;
+  white-space: pre-line;
+  line-height: 1.55;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #resumeSheet, #resumeSheet * {
+    visibility: visible !important;
+  }
+  #resumeSheet {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 20px !important;
+  }
+}
+
+/* ==========================================================================
+   12. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 960px) {
+  .dash-split-grid,
+  .focus-goal-grid,
+  .sandbox-grid,
+  .resume-builder-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .portal-sidebar {
+    transform: translateX(-100%);
+    width: 260px !important;
+  }
+  .portal-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .portal-main {
+    margin-left: 0 !important;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .portal-content {
+    padding: 18px 16px 45px;
+  }
+  .top-status-bar {
+    padding: 0 14px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Toast Notification Container -->
+<div id="toastContainer" aria-live="polite"></div>
+
+<!-- ========================================================================
+     LOGIN & DEMO ACCESS SCREEN
+     ======================================================================== -->
+<section id="loginPage">
+  <div class="login-card">
+    <span class="login-badge">🎓 PLACEMENT &amp; SKILL HUB</span>
+    <h1>Smart Student Portal</h1>
+    <p class="login-subtitle">Sign in to track your study streak, practice aptitude &amp; coding, and build your placement resume.</p>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <label for="loginEmail">Student Email</label>
+      <input type="email" id="loginEmail" placeholder="student@college.edu" required>
+
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" placeholder="Minimum 4 characters" required>
+
+      <button type="submit" style="width:100%; margin-top:8px; padding:13px;">Sign In to Portal →</button>
+    </form>
+
+    <div class="login-divider">OR INSTANT ACCESS</div>
+
+    <button type="button" class="btn-warning" style="width:100%; padding:13px; font-weight:700;" onclick="quickDemoLogin()">
+      ⚡ 1-Click Quick Demo Login
+    </button>
+
+    <p id="loginError" class="login-error"></p>
+  </div>
+</section>
+
+<!-- ========================================================================
+     MAIN PORTAL SHELL
+     ======================================================================== -->
+<div id="portalPage">
+
+  <!-- Left Collapsible Sidebar -->
+  <aside class="portal-sidebar" id="portalSidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <div class="brand-icon">🎓</div>
+        <div class="brand-text">
+          <h2>Smart Portal</h2>
+          <small>Student Success Hub</small>
+        </div>
+      </div>
+      <button type="button" class="collapse-btn" title="Toggle sidebar" onclick="toggleSidebar()">☰</button>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav" aria-label="Portal Navigation">
+      <div class="nav-group-label">Overview</div>
+      <a href="#home" data-view="home"><span class="nav-ico">🏠</span><span class="nav-label">Home</span></a>
+      <a href="#dashboard" data-view="dashboard"><span class="nav-ico">📊</span><span class="nav-label">Study Dashboard</span></a>
+      <a href="#about" data-view="about"><span class="nav-ico">ℹ️</span><span class="nav-label">About Portal</span></a>
+
+      <div class="nav-group-label">Preparation</div>
+      <a href="#aptitude" data-view="aptitude"><span class="nav-ico">🧮</span><span class="nav-label">Aptitude Practice</span></a>
+      <a href="#coding" data-view="coding"><span class="nav-ico">💻</span><span class="nav-label">Coding &amp; Sandbox</span></a>
+      <a href="#technical" data-view="technical"><span class="nav-ico">🧠</span><span class="nav-label">Technical Flashcards</span></a>
+      <a href="#interview" data-view="interview"><span class="nav-ico">🎙️</span><span class="nav-label">Interview Prep</span></a>
+
+      <div class="nav-group-label">Career &amp; Campus</div>
+      <a href="#resume" data-view="resume"><span class="nav-ico">📄</span><span class="nav-label">Resume Builder</span></a>
+      <a href="#companies" data-view="companies"><span class="nav-ico">🏢</span><span class="nav-label">Companies Tracker</span></a>
+      <a href="#notifications" data-view="notifications"><span class="nav-ico">🔔</span><span class="nav-label">Notifications</span></a>
+      <a href="#materials" data-view="materials"><span class="nav-ico">📚</span><span class="nav-label">Study Materials</span></a>
+
+      <div class="nav-group-label">Account</div>
+      <a href="#register" data-view="register"><span class="nav-ico">📝</span><span class="nav-label">Registration</span></a>
+      <a href="#contact" data-view="contact"><span class="nav-ico">✉️</span><span class="nav-label">Contact Support</span></a>
+      <a href="#settings" data-view="settings"><span class="nav-ico">⚙️</span><span class="nav-label">Settings</span></a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-xp-box">
+        <div class="xp-header">
+          <span id="sidebarLevelLabel">Level 1 Scholar</span>
+          <span id="sidebarXpText">0 / 500 XP</span>
+        </div>
+        <div class="xp-bar-track">
+          <div class="xp-bar-fill" id="sidebarXpFill" style="width: 10%;"></div>
+        </div>
+      </div>
+      <button type="button" class="btn-secondary" style="width:100%;" onclick="logoutStudent()">
+        <span>🚪</span><span class="nav-label">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="portal-main">
+
+    <!-- Top Status Bar -->
+    <header class="top-status-bar">
+      <div class="topbar-left">
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar()">☰</button>
+        <div class="quick-search-wrap">
+          <span class="quick-search-icon">🔍</span>
+          <input type="text" id="globalQuickSearch" placeholder="Quick jump: Aptitude, Python, Resume, TCS, Flashcards..." autocomplete="off">
+          <div class="quick-search-results" id="quickSearchResults"></div>
+        </div>
+      </div>
+
+      <div class="topbar-badges">
+        <span class="status-pill streak" id="streakBadge">🔥 0 Day Streak</span>
+        <span class="status-pill xp" id="xpBadge">⚡ 0 XP • Lvl 1</span>
+        <span class="status-pill" id="userProfileChip">🎓 Student</span>
+      </div>
+    </header>
+
+    <!-- View Container -->
+    <main class="portal-content">
+
+      <!-- ==================================================================
+           1. HOME VIEW
+           ================================================================== -->
+      <section class="portal-view" id="view-home">
+        <div class="hero-banner">
+          <span class="badge-tag" style="background:rgba(255,255,255,0.16); color:#fff; margin-bottom:12px;">CAMPUS PLACEMENT ACCELERATOR</span>
+          <h1>Welcome back, <span id="heroStudentName">Student</span>!</h1>
+          <p>Your all-in-one workspace for quantitative aptitude, multi-language coding practice, technical flashcards, mock interviews, and ATS-ready resumes.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn-warning" onclick="navigateTo('dashboard')">Open Study Dashboard →</button>
+            <button type="button" class="btn-secondary" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.28);" onclick="navigateTo('aptitude')">Start Aptitude Quiz</button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">QUICK LAUNCH</span>
+            <h2 class="section-title">Core Preparation Modules</h2>
+          </div>
+        </div>
+
+        <div class="grid-cards">
+          <div class="card">
+            <div>
+              <div class="card-icon">📊</div>
+              <h3>Study Progress &amp; Pomodoro</h3>
+              <p>Track daily study hours, run 25-minute Pomodoro focus blocks, and monitor category distribution.</p>
+            </div>
+            <button type="button" onclick="navigateTo('dashboard')">Open Dashboard</button>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">🧮</div>
+              <h3>Aptitude Practice</h3>
+              <p>Filter by topic, toggle a 10-minute exam timer, and earn XP with step-by-step solutions.</p>
+            </div>
+            <button type="button" onclick="navigateTo('aptitude')">Practice Aptitude</button>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">💻</div>
+              <h3>Coding &amp; Live Sandbox</h3>
+              <p>Master C, Python, and Java problem banks and test JavaScript/algorithm logic in real time.</p>
+            </div>
+            <button type="button" onclick="navigateTo('coding')">Launch Coding Lab</button>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">🧠</div>
+              <h3>Technical Flashcards</h3>
+              <p>Flip interactive 3D cards on DBMS, SQL, Web Dev &amp; DSA and track your syllabus readiness.</p>
+            </div>
+            <button type="button" onclick="navigateTo('technical')">Review Flashcards</button>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">🎙️</div>
+              <h3>Mock Interview Studio</h3>
+              <p>Practice with a 2-minute speaking countdown timer, save personal notes, and rate confidence.</p>
+            </div>
+            <button type="button" onclick="navigateTo('interview')">Start Mock Prep</button>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">📄</div>
+              <h3>Live Resume Builder</h3>
+              <p>Design a clean, recruiter-ready resume with real-time preview and instant PDF printing.</p>
+            </div>
+            <button type="button" onclick="navigateTo('resume')">Build Resume</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           2. STUDY PROGRESS DASHBOARD
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-dashboard">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">ANALYTICS &amp; PRODUCTIVITY</span>
+            <h2 class="section-title">Study Progress Dashboard</h2>
+            <p class="section-subtitle" id="dashTodayDate">Loading date...</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary btn-sm" onclick="navigateTo('aptitude')">+ Earn XP via Quiz</button>
+            <button type="button" class="btn-sm" onclick="document.getElementById('studyMinutes').focus()">+ Log Study Time</button>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="dash-kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon blue">⏱️</div>
+            <div>
+              <strong id="kpiTotalHours">0.0 hrs</strong>
+              <small>Total Logged Study</small>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon green">📈</div>
+            <div>
+              <strong id="kpiDailyAvg">0.0 hrs</strong>
+              <small>7-Day Daily Average</small>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon purple">📚</div>
+            <div>
+              <strong id="kpiSessionsCount">0</strong>
+              <small>Completed Sessions</small>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon amber">🎯</div>
+            <div>
+              <strong id="kpiSyllabusPct">0%</strong>
+              <small>Syllabus Readiness</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pomodoro Focus Timer + Daily Goal Progress Ring -->
+        <div class="focus-goal-grid">
+          <div class="panel pomodoro-box" style="margin-bottom:0;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3>🍅 Pomodoro Focus Timer</h3>
+                <span class="badge-tag" id="pomoStatusTag">Ready</span>
+              </div>
+              <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Completed 25m sessions auto-log to your tracker (+50 XP).</p>
+              <div class="pomo-mode-tabs">
+                <button type="button" class="pomo-tab active" id="pomoModeFocus" onclick="setPomodoroMode('focus')">Focus (25m)</button>
+                <button type="button" class="pomo-tab" id="pomoModeShort" onclick="setPomodoroMode('short')">Short Break (5m)</button>
+              </div>
+              <div class="pomo-display" id="pomoTimerDisplay">25:00</div>
+            </div>
+            <div class="pomo-controls">
+              <button type="button" id="pomoStartBtn" onclick="togglePomodoro()">▶ Start Focus</button>
+              <button type="button" class="btn-secondary" onclick="resetPomodoro()">↺ Reset</button>
+              <select id="pomoCategory" style="width:auto; margin:0; padding:8px 12px; font-size:13px;">
+                <option value="Aptitude">Aptitude</option>
+                <option value="Coding">Coding</option>
+                <option value="Technical">Technical</option>
+                <option value="Interview">Interview</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3>🎯 Today's Study Goal</h3>
+              <p style="font-size:13px; color:var(--muted);">Stay consistent to keep your daily streak active.</p>
+              <div class="goal-ring-wrap">
+                <div class="goal-ring" id="dailyGoalRing">
+                  <div class="goal-ring-inner">
+                    <strong id="goalRingPct">0%</strong>
+                    <span>of goal</span>
+                  </div>
+                </div>
+                <div>
+                  <p style="font-size:14px; font-weight:700; margin-bottom:4px;" id="goalMinutesText">0 / 120 mins today</p>
+                  <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;" id="goalMotivationText">Log a session or start a Pomodoro block!</p>
+                  <button type="button" class="btn-secondary btn-sm" onclick="navigateTo('settings')">Adjust Daily Target</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily (7-Day) & Weekly (4-Week) Charts -->
+        <div class="dash-split-grid">
+          <div class="panel" style="margin-bottom:0;">
+            <h3>📅 Daily Study Hours (Last 7 Days)</h3>
+            <div class="bar-chart" id="dailyChart"></div>
+          </div>
+          <div class="panel" style="margin-bottom:0;">
+            <h3>📆 Weekly Study Hours (Last 4 Weeks)</h3>
+            <div class="bar-chart" id="weeklyChart"></div>
+          </div>
+        </div>
+
+        <!-- Category Breakdown & Manual Study Logger + Recent Sessions -->
+        <div class="dash-split-grid">
+          <div class="panel" style="margin-bottom:0;">
+            <h3>🗂️ Category Time Breakdown</h3>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Distribution across your placement preparation subjects.</p>
+            <div class="cat-breakdown-list" id="categoryBreakdownList"></div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <h3>✍️ Log Study Session &amp; History</h3>
+            <form id="studyLogForm" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+              <input type="number" id="studyMinutes" min="1" max="720" placeholder="Minutes (e.g. 45)" required style="flex:1; min-width:120px; margin:0;">
+              <select id="studyCategory" style="flex:1; min-width:120px; margin:0;">
+                <option value="Aptitude">Aptitude</option>
+                <option value="Coding">Coding</option>
+                <option value="Technical">Technical</option>
+                <option value="Interview">Interview</option>
+                <option value="Other">Other</option>
+              </select>
+              <button type="submit">+ Add</button>
+            </form>
+            <div class="session-history-list" id="sessionHistoryList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           3. ABOUT VIEW
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-about">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">PLATFORM OVERVIEW</span>
+            <h2 class="section-title">About Smart Student Portal</h2>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Empowering Students for Campus Placements</h3>
+          <p style="color:var(--ink-secondary); margin-bottom:16px;">
+            Smart Student Portal is a unified EdTech companion designed to bridge the gap between academic learning and corporate recruitment standards. Instead of juggling scattered notes, timers, and spreadsheets, students can manage their entire placement journey from one workspace.
+          </p>
+          <div class="grid-cards">
+            <div class="card">
+              <div>
+                <div class="card-icon">📈</div>
+                <h3>Data-Driven Habits</h3>
+                <p>Visual analytics, Pomodoro sessions, and daily streaks turn sporadic studying into measurable consistency.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="card-icon">⚡</div>
+                <h3>Active Recall &amp; Practice</h3>
+                <p>Timed aptitude tests, multi-language coding drills, live code execution, and 3D technical flashcards.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div>
+                <div class="card-icon">🏆</div>
+                <h3>Placement Readiness</h3>
+                <p>Company-specific hiring guides, application status tracking, mock interview timers, and printable resumes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           4. APTITUDE PRACTICE VIEW
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-aptitude">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">QUANTITATIVE &amp; LOGICAL</span>
+            <h2 class="section-title">Aptitude Practice Lab</h2>
+            <p class="section-subtitle">Filter by topic, enable exam countdown mode, and earn +10 XP per correct answer.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <!-- Topic Filter Pills -->
+          <div class="filter-pills" id="aptitudeCategoryPills">
+            <button type="button" class="pill-btn active" data-cat="All">All Topics (10)</button>
+            <button type="button" class="pill-btn" data-cat="Percentages">Percentages</button>
+            <button type="button" class="pill-btn" data-cat="Ratios & Averages">Ratios &amp; Averages</button>
+            <button type="button" class="pill-btn" data-cat="Speed & Work">Speed &amp; Work</button>
+            <button type="button" class="pill-btn" data-cat="Profit & Interest">Profit &amp; Interest</button>
+          </div>
+
+          <!-- Quiz Status & Timer Toolbar -->
+          <div class="quiz-toolbar">
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <span id="aptProgressBadge" style="font-weight:700; font-size:13.5px;">Answered: 0 / 10</span>
+              <span id="aptTimerDisplay" class="badge-tag" style="display:none; font-size:13px;">⏳ 10:00</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary btn-sm" id="aptTimerToggleBtn" onclick="toggleAptitudeTimer()">⏱️ Enable 10-Min Timed Mode</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="resetAptitudeQuiz()">↺ Reset Answers</button>
+            </div>
+          </div>
+
+          <form id="aptitudeQuizForm"></form>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <button type="button" class="btn-success" onclick="submitAptitudeQuiz()">✅ Submit Aptitude Test</button>
+            <button type="button" class="btn-secondary" onclick="resetAptitudeQuiz()">Try Again</button>
+          </div>
+
+          <div id="aptitudeScoreBanner" style="margin-top:16px;"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           5. CODING PRACTICE & INTERACTIVE SANDBOX VIEW
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-coding">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">PROGRAMMING &amp; LOGIC</span>
+            <h2 class="section-title">Coding Practice &amp; Live Sandbox</h2>
+            <p class="section-subtitle">Review core syntax guides, take clean language-specific tests, or run live code snippets.</p>
+          </div>
+        </div>
+
+        <!-- Language Cards -->
+        <div class="grid-cards" style="margin-bottom:22px;">
+          <div class="card">
+            <div>
+              <div class="card-icon">🔵</div>
+              <h3>C Programming</h3>
+              <p>Pointers, memory, format specifiers, loops, arrays, and bitwise logic.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" onclick="loadCodingQuiz('c')">Start C Test (8 Qs)</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="showCodingGuide('c')">Quick Notes</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">🐍</div>
+              <h3>Python</h3>
+              <p>Lists, slicing, dictionaries, floor division, string operations, and functions.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" onclick="loadCodingQuiz('python')">Start Python Test (8 Qs)</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="showCodingGuide('python')">Quick Notes</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-icon">☕</div>
+              <h3>Java</h3>
+              <p>OOP principles, static vs final, collections, string pool, and JVM execution.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" onclick="loadCodingQuiz('java')">Start Java Test (8 Qs)</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="showCodingGuide('java')">Quick Notes</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Language Syntax Guide Drawer -->
+        <div class="panel" id="codingGuidePanel" style="display:none;"></div>
+
+        <!-- Active Language Quiz Panel -->
+        <div class="panel" id="codingQuizPanel" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <h3 id="codingQuizTitle" style="margin-bottom:2px;">Practice Test</h3>
+              <p id="codingQuizSubtitle" style="font-size:13px; color:var(--muted);"></p>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" onclick="document.getElementById('codingQuizPanel').style.display='none'">✕ Close Test</button>
+          </div>
+          <form id="codingQuizForm"></form>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button type="button" class="btn-success" onclick="submitCodingQuiz()">Submit Answers</button>
+            <button type="button" class="btn-secondary" onclick="resetCodingQuiz()">Reset Test</button>
+          </div>
+          <div id="codingQuizSummary" style="margin-top:16px;"></div>
+        </div>
+
+        <!-- Interactive JavaScript & Algorithm Logic Sandbox -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+            <div>
+              <h3>⚡ Interactive Algorithm &amp; Logic Sandbox (JS Runner)</h3>
+              <p style="font-size:13px; color:var(--muted);">Write logic, test array/string algorithms, and inspect console output safely inside the browser.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="sandboxPresetSelect" onchange="loadSandboxPreset()" style="width:auto; margin:0; padding:7px 12px; font-size:12.5px;">
+                <option value="fibonacci">Preset: Fibonacci Series</option>
+                <option value="palindrome">Preset: Palindrome Checker</option>
+                <option value="secondLargest">Preset: Second Largest in Array</option>
+                <option value="prime">Preset: Prime Numbers up to 30</option>
+              </select>
+              <button type="button" class="btn-success btn-sm" onclick="runSandboxCode()">▶ Run Code</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="clearSandboxOutput()">Clear Output</button>
+            </div>
+          </div>
+
+          <div class="sandbox-grid">
+            <div>
+              <label for="sandboxCodeInput" style="margin-top:0;">Code Editor</label>
+              <textarea id="sandboxCodeInput" class="code-editor-area" spellcheck="false"></textarea>
+            </div>
+            <div>
+              <label style="margin-top:0;">Console Output</label>
+              <div id="sandboxConsoleOutput" class="code-console-output">Click "▶ Run Code" to execute your snippet...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           6. TECHNICAL SKILLS & INTERACTIVE FLASHCARDS VIEW
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-technical">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">CORE CS FUNDAMENTALS</span>
+            <h2 class="section-title">Technical Flashcards &amp; Syllabus Tracker</h2>
+            <p class="section-subtitle">Click any card to flip between question and concise interview-ready answer.</p>
+          </div>
+          <div class="status-pill xp" id="techReadinessBadge">Readiness: 0 / 9 Mastered</div>
+        </div>
+
+        <div class="filter-pills" id="flashcardFilterPills">
+          <button type="button" class="pill-btn active" data-topic="All">All Domains</button>
+          <button type="button" class="pill-btn" data-topic="DBMS & SQL">DBMS &amp; SQL</button>
+          <button type="button" class="pill-btn" data-topic="Data Structures">Data Structures</button>
+          <button type="button" class="pill-btn" data-topic="Web & OS">Web &amp; OS</button>
+        </div>
+
+        <div class="flashcard-grid" id="flashcardGrid"></div>
+
+        <div class="panel">
+          <h3>✅ Placement Core Syllabus Checklist</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Check off topics as you master them to update your overall Syllabus Readiness KPI.</p>
+          <div class="syllabus-checklist" id="syllabusChecklist"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           7. INTERVIEW PREPARATION STUDIO VIEW
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-interview">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">HR &amp; TECHNICAL ROUNDS</span>
+            <h2 class="section-title">Mock Interview Studio</h2>
+            <p class="section-subtitle">Practice speaking answers within 2 minutes, save personal talking points, and rate your confidence.</p>
+          </div>
+        </div>
+
+        <!-- 2-Minute Speaking Timer -->
+        <div class="panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+          <div>
+            <h3>⏱️ 2-Minute Speaking Timer</h3>
+            <p style="font-size:13px; color:var(--muted);">Aim for crisp, structured answers (STAR method) under 120 seconds.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            <span id="interviewTimerText" style="font-size:30px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--primary);">02:00</span>
+            <button type="button" id="interviewTimerBtn" onclick="toggleInterviewTimer()">▶ Start 2m Timer</button>
+            <button type="button" class="btn-secondary" onclick="resetInterviewTimer()">↺ Reset</button>
+          </div>
+        </div>
+
+        <div id="interviewQuestionsList"></div>
+      </section>
+
+      <!-- ==================================================================
+           8. RESUME BUILDER VIEW (LIVE SPLIT-SCREEN & PRINT)
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-resume">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">ATS-FRIENDLY FORMAT</span>
+            <h2 class="section-title">Professional Resume Builder</h2>
+            <p class="section-subtitle">Edit details on the left and see your formatted resume update live on the right.</p>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <label for="resumeAccentColor" style="margin:0; font-size:12.5px;">Accent:</label>
+            <select id="resumeAccentColor" onchange="updateResumePreview()" style="width:auto; margin:0; padding:8px 12px; font-size:13px;">
+              <option value="#2563eb">Royal Blue</option>
+              <option value="#0f766e">Emerald Teal</option>
+              <option value="#4f46e5">Indigo</option>
+              <option value="#1e293b">Executive Charcoal</option>
+            </select>
+            <button type="button" class="btn-success" onclick="window.print()">🖨️ Print / Save as PDF</button>
+          </div>
+        </div>
+
+        <div class="resume-builder-layout">
+          <div class="panel" style="margin-bottom:0;">
+            <h3>Candidate Information</h3>
+            <form id="resumeBuilderForm" oninput="updateResumePreview()">
+              <label for="resName">Full Name</label>
+              <input type="text" id="resName" placeholder="e.g. Aarav Sharma" value="Aarav Sharma">
+
+              <label for="resRole">Target Role / Headline</label>
+              <input type="text" id="resRole" placeholder="e.g. Software Engineer Trainee | Full-Stack Developer" value="Final Year CS Student • Aspiring Software Developer">
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div>
+                  <label for="resEmail">Email Address</label>
+                  <input type="email" id="resEmail" value="aarav.sharma@student.edu">
+                </div>
+                <div>
+                  <label for="resPhone">Phone Number</label>
+                  <input type="text" id="resPhone" value="+91 98765 43210">
+                </div>
+              </div>
+
+              <label for="resLinks">GitHub / LinkedIn / Portfolio</label>
+              <input type="text" id="resLinks" value="github.com/aarav-dev • linkedin.com/in/aaravsharma">
+
+              <label for="resEducation">Education &amp; CGPA</label>
+              <textarea id="resEducation" rows="2">B.E. Computer Science &amp; Engineering — XYZ Institute of Technology (2023–2027) | CGPA: 8.7/10</textarea>
+
+              <label for="resSkills">Technical Skills</label>
+              <textarea id="resSkills" rows="2">Languages: C, Python, Java, JavaScript, SQL | Web: HTML5, CSS3, React | Core: Data Structures, DBMS, OOP</textarea>
+
+              <label for="resProjects">Key Academic / Personal Projects</label>
+              <textarea id="resProjects" rows="3">• Smart Student Portal: Built an interactive placement prep dashboard with study analytics and quiz engine.
+• Library Management System: Designed a normalized MySQL schema and Python CLI for automated book tracking.</textarea>
+
+              <label for="resAchievements">Achievements &amp; Certifications</label>
+              <textarea id="resAchievements" rows="2">• Solved 150+ algorithmic problems across coding platforms.
+• Finalist in Smart Campus Hackathon 2025.</textarea>
+            </form>
+          </div>
+
+          <!-- Live Printable Sheet -->
+          <div class="resume-sheet" id="resumeSheet">
+            <div class="resume-sheet-header">
+              <h2 id="prevResName">Aarav Sharma</h2>
+              <div class="resume-sheet-role" id="prevResRole">Final Year CS Student • Aspiring Software Developer</div>
+              <div class="resume-sheet-contact">
+                <span id="prevResEmail">aarav.sharma@student.edu</span>
+                <span>•</span>
+                <span id="prevResPhone">+91 98765 43210</span>
+                <span>•</span>
+                <span id="prevResLinks">github.com/aarav-dev • linkedin.com/in/aaravsharma</span>
+              </div>
+            </div>
+
+            <div class="resume-sec">
+              <h4>Education</h4>
+              <p id="prevResEducation"></p>
+            </div>
+
+            <div class="resume-sec">
+              <h4>Technical Skills</h4>
+              <p id="prevResSkills"></p>
+            </div>
+
+            <div class="resume-sec">
+              <h4>Projects</h4>
+              <p id="prevResProjects"></p>
+            </div>
+
+            <div class="resume-sec" style="margin-bottom:0;">
+              <h4>Achievements &amp; Certifications</h4>
+              <p id="prevResAchievements"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           9. COMPANIES & APPLICATION TRACKER VIEW
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-companies">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">RECRUITMENT DRIVES</span>
+            <h2 class="section-title">Top Recruiting Companies &amp; Tracker</h2>
+            <p class="section-subtitle">Explore exam patterns and update your personal application status for each recruiter.</p>
+          </div>
+        </div>
+
+        <div class="grid-cards" id="companiesGrid"></div>
+      </section>
+
+      <!-- ==================================================================
+           10. NOTIFICATIONS VIEW
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-notifications">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">CAMPUS ALERTS</span>
+            <h2 class="section-title">Placement Notifications</h2>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="filter-pills" id="notifFilterPills">
+            <button type="button" class="pill-btn active" data-type="All">All Updates</button>
+            <button type="button" class="pill-btn" data-type="Drive">Recruitment Drives</button>
+            <button type="button" class="pill-btn" data-type="Workshop">Workshops &amp; Mock Tests</button>
+          </div>
+          <div id="notificationsList"></div>
+        </div>
+
+        <div class="panel" id="tcsGuidePanel">
+          <h3>🏢 TCS NQT &amp; Placement Preparation Roadmap</h3>
+          <p style="color:var(--muted); margin-bottom:14px;">Follow this structured 5-step checklist to prepare for TCS Foundation and Advanced sections.</p>
+          <div class="grid-cards">
+            <div class="card">
+              <div>
+                <h3>1. Quantitative &amp; Reasoning</h3>
+                <p>Focus on percentages, ratios, time-speed-distance, permutations, and data interpretation.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div>
+                <h3>2. Hands-On Coding</h3>
+                <p>Practice array manipulation, string parsing, and standard input/output handling in C, Python, or Java.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div>
+                <h3>3. TR &amp; HR Interview</h3>
+                <p>Be ready to explain every project on your resume, basic SQL joins, OOPs, and relocation flexibility.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           11. STUDY MATERIALS VIEW
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-materials">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">CURATED LIBRARY</span>
+            <h2 class="section-title">Study Materials &amp; Bookmarks</h2>
+            <p class="section-subtitle">Search resources, filter by domain, and bookmark priority guides.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+            <input type="text" id="materialSearchInput" placeholder="Search Python, SQL, Aptitude, HTML, DSA..." oninput="renderMaterials()" style="flex:1; min-width:220px; margin:0;">
+          </div>
+
+          <div class="filter-pills" id="materialFilterPills">
+            <button type="button" class="pill-btn active" data-cat="All">All</button>
+            <button type="button" class="pill-btn" data-cat="Programming">Programming</button>
+            <button type="button" class="pill-btn" data-cat="Web & DB">Web &amp; DB</button>
+            <button type="button" class="pill-btn" data-cat="Aptitude">Aptitude</button>
+            <button type="button" class="pill-btn" data-cat="Bookmarked">⭐ Bookmarked</button>
+          </div>
+
+          <div class="grid-cards" id="materialsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           12. STUDENT REGISTRATION VIEW
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-register">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">PLACEMENT CELL</span>
+            <h2 class="section-title">Campus Placement Registration</h2>
+          </div>
+        </div>
+
+        <div class="panel" style="max-width:640px;">
+          <h3>Student Profile Registration</h3>
+          <form id="placementRegForm" onsubmit="submitRegistration(event)">
+            <label for="regFullName">Full Name</label>
+            <input type="text" id="regFullName" required placeholder="Enter full name">
+
+            <label for="regEmail">College Email</label>
+            <input type="email" id="regEmail" required placeholder="name@college.edu">
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div>
+                <label for="regDept">Department</label>
+                <select id="regDept" required>
+                  <option value="">Select Department</option>
+                  <option>B.E / B.Tech CSE</option>
+                  <option>B.Tech IT</option>
+                  <option>BCA</option>
+                  <option>B.Sc Computer Science</option>
+                  <option>MCA</option>
+                </select>
+              </div>
+              <div>
+                <label for="regYear">Year of Study</label>
+                <select id="regYear" required>
+                  <option value="">Select Year</option>
+                  <option>Second Year</option>
+                  <option>Third Year</option>
+                  <option>Final Year</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="regCgpa">Current CGPA</label>
+            <input type="number" step="0.01" min="0" max="10" id="regCgpa" required placeholder="e.g. 8.5">
+
+            <button type="submit" style="margin-top:6px;">Submit Placement Registration</button>
+          </form>
+          <div id="registrationConfirmation" style="margin-top:14px;"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           13. CONTACT SUPPORT VIEW
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-contact">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">HELP DESK</span>
+            <h2 class="section-title">Contact Placement Cell &amp; Support</h2>
+          </div>
+        </div>
+
+        <div class="dash-split-grid">
+          <div class="panel" style="margin-bottom:0;">
+            <h3>Send an Inquiry</h3>
+            <form id="contactForm" onsubmit="submitContactForm(event)">
+              <label for="contactSubject">Topic</label>
+              <select id="contactSubject">
+                <option>Placement Drive Query</option>
+                <option>Resume Review Request</option>
+                <option>Technical Portal Feedback</option>
+              </select>
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="4" required placeholder="Describe how our placement mentors can help..."></textarea>
+              <button type="submit">Send Message</button>
+            </form>
+          </div>
+          <div class="panel" style="margin-bottom:0;">
+            <h3>Portal Directory</h3>
+            <p style="color:var(--ink-secondary); margin-bottom:12px;"><strong>Email:</strong> smartstudentportal@gmail.com</p>
+            <p style="color:var(--ink-secondary); margin-bottom:12px;"><strong>Placement Office Hours:</strong> Mon – Sat, 9:00 AM – 5:00 PM</p>
+            <p style="color:var(--muted); font-size:13.5px;">Prepare Today, Succeed Tomorrow! © 2026 Smart Student Portal.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           14. SETTINGS VIEW
+           ================================================================== -->
+      <section class="portal-view portal-view-hidden" id="view-settings">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">CUSTOMIZATION &amp; DATA</span>
+            <h2 class="section-title">Portal Settings</h2>
+          </div>
+        </div>
+
+        <div class="panel" style="max-width:660px;">
+          <h3>Appearance &amp; Study Goals</h3>
+          <label for="setDisplayName">Student Display Name</label>
+          <input type="text" id="setDisplayName" placeholder="Student">
+
+          <label for="setDailyGoal">Daily Study Goal (Minutes)</label>
+          <input type="number" id="setDailyGoal" min="15" max="720" value="120">
+
+          <label for="setTheme">Interface Theme</label>
+          <select id="setTheme">
+            <option value="light">Clean Light (Default)</option>
+            <option value="blue">Royal Blue EdTech</option>
+            <option value="dark">Dark Slate Mode</option>
+          </select>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" onclick="saveSettings()">💾 Save Preferences</button>
+            <button type="button" class="btn-secondary" onclick="exportPortalData()">⬇️ Export Progress JSON</button>
+            <button type="button" class="btn-danger" onclick="resetDemoData()">🔄 Reset Demo Data</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+   ============================================================================ */
+const STORAGE_KEYS = {
+  AUTH: 'ssp_auth_v2',
+  SETTINGS: 'ssp_settings_v2',
+  LOGS: 'ssp_study_logs_v2',
+  XP: 'ssp_xp_v2',
+  MASTERED: 'ssp_mastered_v2',
+  INTERVIEW: 'ssp_interview_v2',
+  COMPANIES: 'ssp_companies_v2',
+  BOOKMARKS: 'ssp_bookmarks_v2'
+};
+
+function readStore(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (err) {
+    return fallback;
+  }
+}
+
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (err) {
+    showToast('Unable to save to browser storage.', 'warning');
+  }
+}
+
+function getTodayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function getDateOffsetISO(daysAgo) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  return d.toISOString().slice(0, 10);
+}
+
+function seedRealisticDemoData(force = false) {
+  const existing = readStore(STORAGE_KEYS.LOGS, null);
+  if (!force && existing && existing.length > 0) return;
+
+  const demoLogs = [
+    { id: 101, date: getDateOffsetISO(6), minutes: 75, category: 'Aptitude', note: 'Percentages & Ratios' },
+    { id: 102, date: getDateOffsetISO(5), minutes: 90, category: 'Coding', note: 'Python List Comprehensions' },
+    { id: 103, date: getDateOffsetISO(4), minutes: 60, category: 'Technical', note: 'SQL Joins & Normalization' },
+    { id: 104, date: getDateOffsetISO(3), minutes: 110, category: 'Coding', note: 'C Pointers & Arrays' },
+    { id: 105, date: getDateOffsetISO(2), minutes: 80, category: 'Interview', note: 'STAR Behavioral Answers' },
+    { id: 106, date: getDateOffsetISO(1), minutes: 95, category: 'Aptitude', note: 'Speed, Time & Profit/Loss' },
+    { id: 107, date: getTodayISO(), minutes: 50, category: 'Coding', note: 'Pomodoro Focus Session' }
+  ];
+  writeStore(STORAGE_KEYS.LOGS, demoLogs);
+  writeStore(STORAGE_KEYS.XP, 340);
+  writeStore(STORAGE_KEYS.MASTERED, ['SQL Normalization (1NF–3NF)', 'Arrays vs Linked Lists', 'OOP Four Pillars']);
+  writeStore(STORAGE_KEYS.BOOKMARKS, ['Python Programming Guide', 'Quantitative Aptitude Handbook']);
+}
+
+/* ============================================================================
+   2. TOAST NOTIFICATIONS & GAMIFICATION (XP / STREAK)
+   ============================================================================ */
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  const icon = type === 'success' ? '✅' : type === 'warning' ? '⚠️' : type === 'danger' ? '🗑️' : '✨';
+  toast.innerHTML = `<span>${icon}</span><span>${escapeHTML(message)}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(8px)';
+    toast.style.transition = '0.2s ease';
+    setTimeout(() => toast.remove(), 220);
+  }, 3200);
+}
+
+function addXP(points, reason = '') {
+  const current = Number(readStore(STORAGE_KEYS.XP, 0));
+  const updated = current + points;
+  writeStore(STORAGE_KEYS.XP, updated);
+  updateGamificationUI();
+  if (reason) {
+    showToast(`+${points} XP earned (${reason})!`, 'success');
+  }
+}
+
+function calculateStreak() {
+  const logs = readStore(STORAGE_KEYS.LOGS, []);
+  const uniqueDates = new Set(logs.map(l => l.date));
+  let streak = 0;
+  let cursor = new Date();
+
+  // If nothing logged today yet, check starting from yesterday so active streaks don't vanish mid-day
+  if (!uniqueDates.has(cursor.toISOString().slice(0, 10))) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  while (uniqueDates.has(cursor.toISOString().slice(0, 10))) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+
+function updateGamificationUI() {
+  const xp = Number(readStore(STORAGE_KEYS.XP, 0));
+  const level = Math.floor(xp / 500) + 1;
+  const xpInLevel = xp % 500;
+  const pct = Math.min(100, Math.round((xpInLevel / 500) * 100));
+  const streak = calculateStreak();
+
+  document.getElementById('xpBadge').textContent = `⚡ ${xp} XP • Lvl ${level}`;
+  document.getElementById('streakBadge').textContent = `🔥 ${streak} Day Streak`;
+  document.getElementById('sidebarLevelLabel').textContent = `Level ${level} Scholar`;
+  document.getElementById('sidebarXpText').textContent = `${xpInLevel} / 500 XP`;
+  document.getElementById('sidebarXpFill').style.width = `${Math.max(6, pct)}%`;
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+/* ============================================================================
+   3. AUTHENTICATION & NAVIGATION
+   ============================================================================ */
+function handleLogin(event) {
+  event.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('loginError');
+
+  if (!email || password.length < 4) {
+    errEl.textContent = 'Please enter a valid email and at least 4 characters for password.';
+    return;
+  }
+
+  errEl.textContent = '';
+  const inferredName = email.split('@')[0].replace(/[._]/g, ' ').replace(/\w/g, c => c.toUpperCase());
+  const settings = readStore(STORAGE_KEYS.SETTINGS, { name: inferredName, dailyGoal: 120, theme: 'light' });
+  if (!settings.name) settings.name = inferredName;
+  writeStore(STORAGE_KEYS.SETTINGS, settings);
+  writeStore(STORAGE_KEYS.AUTH, { loggedIn: true, email });
+
+  seedRealisticDemoData(false);
+  enterPortal();
+}
+
+function quickDemoLogin() {
+  const settings = readStore(STORAGE_KEYS.SETTINGS, { name: 'Aarav Sharma', dailyGoal: 120, theme: 'light' });
+  writeStore(STORAGE_KEYS.SETTINGS, settings);
+  writeStore(STORAGE_KEYS.AUTH, { loggedIn: true, email: 'aarav.demo@student.edu' });
+  seedRealisticDemoData(false);
+  enterPortal();
+  showToast('Welcome to the Demo Student Workspace!', 'success');
+}
+
+function enterPortal() {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('portalPage').style.display = 'block';
+  applySettingsUI();
+  updateGamificationUI();
+  renderDashboard();
+  navigateTo('dashboard');
+}
+
+function logoutStudent() {
+  writeStore(STORAGE_KEYS.AUTH, { loggedIn: false });
+  document.getElementById('portalPage').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('loginForm').reset();
+}
+
+function navigateTo(viewId) {
+  const views = document.querySelectorAll('.portal-view');
+  views.forEach(v => v.classList.toggle('portal-view-hidden', v.id !== `view-${viewId}`));
+
+  document.querySelectorAll('#sidebarNav a').forEach(link => {
+    if (link.dataset.view === viewId) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  // Close mobile drawer if open
+  document.getElementById('portalSidebar').classList.remove('mobile-open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleSidebar() {
+  document.body.classList.toggle('sidebar-collapsed');
+}
+
+function toggleMobileSidebar() {
+  document.getElementById('portalSidebar').classList.toggle('mobile-open');
+}
+
+/* ============================================================================
+   4. QUICK GLOBAL SEARCH BAR
+   ============================================================================ */
+const QUICK_INDEX = [
+  { label: 'Study Progress Dashboard & Analytics', view: 'dashboard', tag: 'Analytics' },
+  { label: 'Pomodoro Focus Timer (25m / 5m)', view: 'dashboard', tag: 'Productivity' },
+  { label: 'Aptitude Practice Quiz (Timed & Filtered)', view: 'aptitude', tag: 'Aptitude' },
+  { label: 'C Programming Practice Test & Guide', view: 'coding', tag: 'Coding' },
+  { label: 'Python Practice Test & Guide', view: 'coding', tag: 'Coding' },
+  { label: 'Java Practice Test & Guide', view: 'coding', tag: 'Coding' },
+  { label: 'Interactive JS & Algorithm Sandbox', view: 'coding', tag: 'Sandbox' },
+  { label: 'Technical Flip Flashcards (DBMS, DSA, OS)', view: 'technical', tag: 'Technical' },
+  { label: 'Mock Interview Studio & 2-Min Timer', view: 'interview', tag: 'Interview' },
+  { label: 'ATS Resume Builder & Print PDF', view: 'resume', tag: 'Resume' },
+  { label: 'Recruiting Companies & Application Tracker', view: 'companies', tag: 'Placement' },
+  { label: 'TCS NQT & Placement Notifications', view: 'notifications', tag: 'Alerts' },
+  { label: 'Study Materials & Bookmarks', view: 'materials', tag: 'Resources' },
+  { label: 'Theme & Daily Goal Settings', view: 'settings', tag: 'Settings' }
+];
+
+function setupQuickSearch() {
+  const input = document.getElementById('globalQuickSearch');
+  const resultsBox = document.getElementById('quickSearchResults');
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    if (!q) {
+      resultsBox.classList.remove('open');
+      return;
+    }
+    const matches = QUICK_INDEX.filter(item =>
+      item.label.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q)
+    );
+    if (matches.length === 0) {
+      resultsBox.innerHTML = `<div class="search-result-item" style="color:var(--muted);">No matching modules found</div>`;
+    } else {
+      resultsBox.innerHTML = matches.map(m => `
+        <div class="search-result-item" onclick="selectQuickResult('${m.view}')">
+          <span>${escapeHTML(m.label)}</span>
+          <span class="badge-tag">${escapeHTML(m.tag)}</span>
+        </div>
+      `).join('');
+    }
+    resultsBox.classList.add('open');
+  });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.quick-search-wrap')) {
+      resultsBox.classList.remove('open');
+    }
+  });
+}
+
+function selectQuickResult(viewId) {
+  document.getElementById('globalQuickSearch').value = '';
+  document.getElementById('quickSearchResults').classList.remove('open');
+  navigateTo(viewId);
+}
+
+/* ============================================================================
+   5. STUDY DASHBOARD, CHARTS & POMODORO TIMER
+   ============================================================================ */
+function logStudyActivity(minutes, category, note = 'Manual Log', xpReward = 20) {
+  const logs = readStore(STORAGE_KEYS.LOGS, []);
+  logs.push({
+    id: Date.now() + Math.floor(Math.random() * 1000),
+    date: getTodayISO(),
+    minutes: Number(minutes),
+    category,
+    note
+  });
+  writeStore(STORAGE_KEYS.LOGS, logs);
+  addXP(xpReward, `${minutes}m ${category}`);
+  renderDashboard();
+}
+
+function deleteStudySession(id) {
+  const logs = readStore(STORAGE_KEYS.LOGS, []).filter(item => item.id !== id);
+  writeStore(STORAGE_KEYS.LOGS, logs);
+  renderDashboard();
+  updateGamificationUI();
+  showToast('Study session removed.', 'danger');
+}
+
+function renderDashboard() {
+  const logs = readStore(STORAGE_KEYS.LOGS, []);
+  const settings = readStore(STORAGE_KEYS.SETTINGS, { name: 'Student', dailyGoal: 120, theme: 'light' });
+  const mastered = readStore(STORAGE_KEYS.MASTERED, []);
+
+  document.getElementById('dashTodayDate').textContent = new Date().toLocaleDateString(undefined, {
+    weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+  });
+
+  // Total & Average
+  const totalMins = logs.reduce((sum, l) => sum + Number(l.minutes || 0), 0);
+  const last7Days = [...Array(7)].map((_, idx) => getDateOffsetISO(6 - idx));
+  const dailyHours = last7Days.map(day =>
+    logs.filter(l => l.date === day).reduce((s, l) => s + Number(l.minutes), 0) / 60
+  );
+  const avgDailyHours = dailyHours.reduce((a, b) => a + b, 0) / 7;
+  const readinessPct = Math.round((mastered.length / SYLLABUS_TOPICS.length) * 100);
+
+  document.getElementById('kpiTotalHours').textContent = `${(totalMins / 60).toFixed(1)} hrs`;
+  document.getElementById('kpiDailyAvg').textContent = `${avgDailyHours.toFixed(1)} hrs`;
+  document.getElementById('kpiSessionsCount').textContent = logs.length;
+  document.getElementById('kpiSyllabusPct').textContent = `${readinessPct}%`;
+
+  // Daily Goal Ring
+  const todayMins = logs.filter(l => l.date === getTodayISO()).reduce((s, l) => s + Number(l.minutes), 0);
+  const goalTarget = Math.max(15, Number(settings.dailyGoal || 120));
+  const goalPct = Math.min(100, Math.round((todayMins / goalTarget) * 100));
+  document.getElementById('dailyGoalRing').style.background =
+    `conic-gradient(var(--primary) ${goalPct * 3.6}deg, var(--line) 0deg)`;
+  document.getElementById('goalRingPct').textContent = `${goalPct}%`;
+  document.getElementById('goalMinutesText').textContent = `${todayMins} / ${goalTarget} mins today`;
+  document.getElementById('goalMotivationText').textContent =
+    goalPct >= 100 ? '🎉 Daily goal achieved! Outstanding discipline.' : `${goalTarget - todayMins} mins remaining to hit today's goal.`;
+
+  // Render 7-Day Bar Chart
+  const maxDaily = Math.max(2, ...dailyHours);
+  document.getElementById('dailyChart').innerHTML = dailyHours.map((hrs, idx) => {
+    const label = new Date(last7Days[idx] + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'short' });
+    const heightPct = Math.max(4, Math.round((hrs / maxDaily) * 100));
+    return `
+      <div class="bar-item">
+        <div class="bar-val">${hrs.toFixed(1)}h</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="height:${heightPct}%; background:linear-gradient(180deg, #3567f6, #06b6d4);"></div>
+        </div>
+        <small>${label}</small>
+      </div>
+    `;
+  }).join('');
+
+  // Render 4-Week Bar Chart
+  const weeklyHours = [...Array(4)].map((_, wIdx) => {
+    const startOffset = (3 - wIdx) * 7 + 6;
+    const endOffset = (3 - wIdx) * 7;
+    let sumMins = 0;
+    for (let d = endOffset; d <= startOffset; d++) {
+      const iso = getDateOffsetISO(d);
+      sumMins += logs.filter(l => l.date === iso).reduce((s, l) => s + Number(l.minutes), 0);
+    }
+    return sumMins / 60;
+  });
+  const weekLabels = ['3 Wks Ago', '2 Wks Ago', 'Last Week', 'This Week'];
+  const maxWeekly = Math.max(4, ...weeklyHours);
+  document.getElementById('weeklyChart').innerHTML = weeklyHours.map((hrs, idx) => {
+    const heightPct = Math.max(4, Math.round((hrs / maxWeekly) * 100));
+    return `
+      <div class="bar-item">
+        <div class="bar-val">${hrs.toFixed(1)}h</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="height:${heightPct}%; background:linear-gradient(180deg, #8b5cf6, #ec4899);"></div>
+        </div>
+        <small>${weekLabels[idx]}</small>
+      </div>
+    `;
+  }).join('');
+
+  // Category Breakdown
+  const categories = [
+    { name: 'Aptitude', color: '#3567f6' },
+    { name: 'Coding', color: '#10b981' },
+    { name: 'Technical', color: '#8b5cf6' },
+    { name: 'Interview', color: '#f59e0b' },
+    { name: 'Other', color: '#64748b' }
+  ];
+  document.getElementById('categoryBreakdownList').innerHTML = categories.map(cat => {
+    const mins = logs.filter(l => l.category === cat.name).reduce((s, l) => s + Number(l.minutes), 0);
+    const pct = totalMins > 0 ? Math.round((mins / totalMins) * 100) : 0;
+    return `
+      <div>
+        <div class="cat-row-head">
+          <span>${cat.name}</span>
+          <span style="color:var(--muted);">${(mins / 60).toFixed(1)} hrs (${pct}%)</span>
+        </div>
+        <div class="cat-bar-bg">
+          <div class="cat-bar-fg" style="width:${pct}%; background:${cat.color};"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Recent Session History
+  const recent = [...logs].reverse().slice(0, 8);
+  const histEl = document.getElementById('sessionHistoryList');
+  if (recent.length === 0) {
+    histEl.innerHTML = `<p style="font-size:13px; color:var(--muted);">No study sessions logged yet.</p>`;
+  } else {
+    histEl.innerHTML = recent.map(item => `
+      <div class="session-item">
+        <div>
+          <span class="badge-tag">${escapeHTML(item.category)}</span>
+          <strong style="margin-left:6px;">${item.minutes} mins</strong>
+          <span style="color:var(--muted); font-size:12px; margin-left:6px;">• ${escapeHTML(item.note || '')} (${item.date})</span>
+        </div>
+        <button type="button" class="btn-danger btn-sm" title="Delete entry" onclick="deleteStudySession(${item.id})">✕</button>
+      </div>
+    `).join('');
+  }
+}
+
+document.getElementById('studyLogForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const mins = Number(document.getElementById('studyMinutes').value);
+  const cat = document.getElementById('studyCategory').value;
+  if (!mins || mins < 1) return;
+  logStudyActivity(mins, cat, 'Logged Session', Math.max(10, Math.round(mins / 2)));
+  e.target.reset();
+});
+
+/* Pomodoro Timer Logic */
+let pomoMode = 'focus';
+let pomoSecondsLeft = 25 * 60;
+let pomoInterval = null;
+
+function formatSeconds(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function setPomodoroMode(mode) {
+  clearInterval(pomoInterval);
+  pomoInterval = null;
+  pomoMode = mode;
+  pomoSecondsLeft = mode === 'focus' ? 25 * 60 : 5 * 60;
+  document.getElementById('pomoTimerDisplay').textContent = formatSeconds(pomoSecondsLeft);
+  document.getElementById('pomoStartBtn').textContent = mode === 'focus' ? '▶ Start Focus' : '▶ Start Break';
+  document.getElementById('pomoStatusTag').textContent = 'Ready';
+  document.getElementById('pomoModeFocus').classList.toggle('active', mode === 'focus');
+  document.getElementById('pomoModeShort').classList.toggle('active', mode === 'short');
+}
+
+function togglePomodoro() {
+  const btn = document.getElementById('pomoStartBtn');
+  const tag = document.getElementById('pomoStatusTag');
+
+  if (pomoInterval) {
+    clearInterval(pomoInterval);
+    pomoInterval = null;
+    btn.textContent = '▶ Resume';
+    tag.textContent = 'Paused';
+    return;
+  }
+
+  btn.textContent = '⏸ Pause';
+  tag.textContent = pomoMode === 'focus' ? 'Focusing...' : 'On Break';
+
+  pomoInterval = setInterval(() => {
+    pomoSecondsLeft--;
+    document.getElementById('pomoTimerDisplay').textContent = formatSeconds(pomoSecondsLeft);
+
+    if (pomoSecondsLeft <= 0) {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      if (pomoMode === 'focus') {
+        const cat = document.getElementById('pomoCategory').value;
+        logStudyActivity(25, cat, 'Pomodoro Focus Block', 50);
+        setPomodoroMode('short');
+      } else {
+        showToast('Break complete! Ready for another focus session.', 'info');
+        setPomodoroMode('focus');
+      }
+    }
+  }, 1000);
+}
+
+function resetPomodoro() {
+  setPomodoroMode(pomoMode);
+}
+
+/* ============================================================================
+   6. APTITUDE PRACTICE ENGINE (FILTERABLE + TIMED MODE)
+   ============================================================================ */
+const APTITUDE_QUESTIONS = [
+  { id: 1, cat: 'Percentages', q: 'A shirt costs ₹800. If sold at a 15% discount, what is the selling price?', options: ['₹660', '₹680', '₹690', '₹700'], ans: 1, exp: '15% of ₹800 = ₹120. Selling price = ₹800 − ₹120 = ₹680.' },
+  { id: 2, cat: 'Ratios & Averages', q: 'The ratio of boys to girls in a class is 3:2. If there are 30 boys, how many girls are there?', options: ['15', '18', '20', '25'], ans: 2, exp: '1 part = 30 ÷ 3 = 10. Girls = 2 parts = 2 × 10 = 20.' },
+  { id: 3, cat: 'Ratios & Averages', q: 'What is the average of 12, 18, 20, and 10?', options: ['14', '15', '16', '18'], ans: 1, exp: 'Sum = 12 + 18 + 20 + 10 = 60. Average = 60 ÷ 4 = 15.' },
+  { id: 4, cat: 'Speed & Work', q: 'A train travels 240 km in 4 hours. What is its average speed?', options: ['50 km/h', '55 km/h', '60 km/h', '65 km/h'], ans: 2, exp: 'Speed = Distance ÷ Time = 240 ÷ 4 = 60 km/h.' },
+  { id: 5, cat: 'Percentages', q: 'A number increases from 200 to 250. What is the percentage increase?', options: ['20%', '25%', '30%', '35%'], ans: 1, exp: 'Increase = 50. Percentage increase = (50 ÷ 200) × 100 = 25%.' },
+  { id: 6, cat: 'Ratios & Averages', q: 'If 5 pens cost ₹75, how much will 8 pens cost at the same rate?', options: ['₹100', '₹110', '₹120', '₹125'], ans: 2, exp: 'Cost of 1 pen = ₹75 ÷ 5 = ₹15. Cost of 8 pens = 8 × ₹15 = ₹120.' },
+  { id: 7, cat: 'Percentages', q: 'What is 35% of 400?', options: ['120', '130', '140', '150'], ans: 2, exp: '35% of 400 = (35 ÷ 100) × 400 = 140.' },
+  { id: 8, cat: 'Profit & Interest', q: 'A shopkeeper buys an item for ₹500 and sells it for ₹600. What is the profit percentage?', options: ['15%', '20%', '25%', '30%'], ans: 1, exp: 'Profit = ₹100. Profit % = (100 ÷ 500) × 100 = 20%.' },
+  { id: 9, cat: 'Speed & Work', q: 'If 6 workers finish a job in 10 days, how many days will 12 workers take at the same pace?', options: ['4 days', '5 days', '6 days', '8 days'], ans: 1, exp: 'Total work = 6 × 10 = 60 worker-days. With 12 workers: 60 ÷ 12 = 5 days.' },
+  { id: 10, cat: 'Profit & Interest', q: 'Find the simple interest on ₹1,000 at 10% per annum for 2 years.', options: ['₹150', '₹200', '₹210', '₹250'], ans: 1, exp: 'SI = (P × R × T) ÷ 100 = (1000 × 10 × 2) ÷ 100 = ₹200.' }
+];
+
+let activeAptCategory = 'All';
+let aptTimerInterval = null;
+let aptSecondsLeft = 600;
+
+function renderAptitudeQuiz() {
+  const form = document.getElementById('aptitudeQuizForm');
+  const filtered = activeAptCategory === 'All'
+    ? APTITUDE_QUESTIONS
+    : APTITUDE_QUESTIONS.filter(q => q.cat === activeAptCategory);
+
+  form.innerHTML = filtered.map((item, idx) => `
+    <div class="quiz-question-card" data-qid="${item.id}">
+      <div class="quiz-q-meta">
+        <span class="badge-tag">${escapeHTML(item.cat)}</span>
+        <span style="color:var(--muted);">Question ${idx + 1} of ${filtered.length}</span>
+      </div>
+      <p style="font-weight:700; margin-bottom:10px;">${idx + 1}. ${escapeHTML(item.q)}</p>
+      ${item.options.map((opt, oIdx) => `
+        <label class="quiz-option-label">
+          <input type="radio" name="apt_q_${item.id}" value="${oIdx}" onchange="updateAptitudeProgress()">
+          <span>${escapeHTML(opt)}</span>
+        </label>
+      `).join('')}
+      <div class="explanation-box" id="apt_exp_${item.id}"></div>
+    </div>
+  `).join('');
+
+  document.getElementById('aptitudeScoreBanner').innerHTML = '';
+  updateAptitudeProgress();
+}
+
+function updateAptitudeProgress() {
+  const filtered = activeAptCategory === 'All'
+    ? APTITUDE_QUESTIONS
+    : APTITUDE_QUESTIONS.filter(q => q.cat === activeAptCategory);
+  let answered = 0;
+  filtered.forEach(item => {
+    if (document.querySelector(`input[name="apt_q_${item.id}"]:checked`)) answered++;
+  });
+  document.getElementById('aptProgressBadge').textContent = `Answered: ${answered} / ${filtered.length}`;
+}
+
+function toggleAptitudeTimer() {
+  const display = document.getElementById('aptTimerDisplay');
+  const btn = document.getElementById('aptTimerToggleBtn');
+
+  if (aptTimerInterval) {
+    clearInterval(aptTimerInterval);
+    aptTimerInterval = null;
+    display.style.display = 'none';
+    btn.textContent = '⏱️ Enable 10-Min Timed Mode';
+    return;
+  }
+
+  aptSecondsLeft = 600;
+  display.style.display = 'inline-block';
+  display.textContent = `⏳ ${formatSeconds(aptSecondsLeft)}`;
+  btn.textContent = '⏹ Stop Timer';
+
+  aptTimerInterval = setInterval(() => {
+    aptSecondsLeft--;
+    display.textContent = `⏳ ${formatSeconds(aptSecondsLeft)}`;
+    if (aptSecondsLeft <= 0) {
+      clearInterval(aptTimerInterval);
+      aptTimerInterval = null;
+      showToast('Time is up! Auto-submitting your Aptitude Quiz.', 'warning');
+      submitAptitudeQuiz();
+    }
+  }, 1000);
+}
+
+function submitAptitudeQuiz() {
+  if (aptTimerInterval) {
+    clearInterval(aptTimerInterval);
+    aptTimerInterval = null;
+    document.getElementById('aptTimerToggleBtn').textContent = '⏱️ Enable 10-Min Timed Mode';
+  }
+
+  const filtered = activeAptCategory === 'All'
+    ? APTITUDE_QUESTIONS
+    : APTITUDE_QUESTIONS.filter(q => q.cat === activeAptCategory);
+
+  let score = 0;
+  filtered.forEach(item => {
+    const selected = document.querySelector(`input[name="apt_q_${item.id}"]:checked`);
+    const expEl = document.getElementById(`apt_exp_${item.id}`);
+    expEl.classList.add('show');
+
+    if (selected && Number(selected.value) === item.ans) {
+      score++;
+      expEl.className = 'explanation-box show correct';
+      expEl.textContent = `✅ Correct! ${item.exp}`;
+    } else {
+      expEl.className = 'explanation-box show wrong';
+      expEl.textContent = `❌ Correct Answer: ${item.options[item.ans]}. ${item.exp}`;
+    }
+  });
+
+  const xpEarned = Math.max(15, score * 10);
+  logStudyActivity(15, 'Aptitude', `Aptitude Quiz (${score}/${filtered.length})`, xpEarned);
+
+  document.getElementById('aptitudeScoreBanner').innerHTML = `
+    <div style="padding:16px; border-radius:12px; background:var(--primary-soft); color:var(--ink); font-weight:700;">
+      🎯 Score: ${score} / ${filtered.length} (${Math.round((score / filtered.length) * 100)}%) • +15 mins logged &amp; +${xpEarned} XP credited!
+    </div>
+  `;
+}
+
+function resetAptitudeQuiz() {
+  renderAptitudeQuiz();
+}
+
+document.getElementById('aptitudeCategoryPills').addEventListener('click', e => {
+  const btn = e.target.closest('.pill-btn');
+  if (!btn) return;
+  document.querySelectorAll('#aptitudeCategoryPills .pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeAptCategory = btn.dataset.cat;
+  renderAptitudeQuiz();
+});
+
+/* ============================================================================
+   7. CODING PRACTICE (CLEAN BANKS) & INTERACTIVE JS SANDBOX
+   ============================================================================ */
+const CODING_GUIDES = {
+  c: {
+    title: '🔵 C Programming Quick Reference',
+    code: `#include <stdio.h>\nint main() {\n    int arr[3] = {10, 20, 30};\n    printf("Second element: %d\\n", arr[1]);\n    return 0;\n}`,
+    notes: 'Key Concepts: Zero-indexed arrays, integer division truncates decimals (7/2 == 3), % gives remainder, sizeof(char) is always 1 byte, and stdio.h declares printf/scanf.'
+  },
+  python: {
+    title: '🐍 Python Quick Reference',
+    code: `nums = [2, 4, 6, 8]\nsquares = [x**2 for x in nums if x > 2]\nprint(squares)  # [16, 36, 64]`,
+    notes: 'Key Concepts: // performs floor division, ** is exponentiation, lists are mutable while tuples are immutable, and range(n) generates 0 through n-1.'
+  },
+  java: {
+    title: '☕ Java Quick Reference',
+    code: `public class Main {\n    public static void main(String[] args) {\n        final int MAX = 100;\n        System.out.println("Limit: " + MAX);\n    }\n}`,
+    notes: 'Key Concepts: Entry point is public static void main(String[] args), final prevents reassignment, == checks reference equality for objects while .equals() checks content.'
+  }
+};
+
+const CODING_QUIZ_BANK = {
+  c: {
+    title: '🔵 C Programming Practice Assessment',
+    questions: [
+      { diff: 'Easy', q: 'What is the output of: int a = 10; printf("%d", a + 5);', options: ['10', '15', '5', '105'], ans: 1, exp: 'a holds 10, so a + 5 evaluates to 15.' },
+      { diff: 'Easy', q: 'Which operator returns the remainder of integer division in C?', options: ['/', '%', '//', '&'], ans: 1, exp: 'The modulo operator (%) computes the remainder.' },
+      { diff: 'Easy', q: 'What is the index of the first element in a C array int arr[5]?', options: ['0', '1', '4', '5'], ans: 0, exp: 'C arrays use 0-based indexing.' },
+      { diff: 'Easy', q: 'Which header file must be included to use printf() and scanf()?', options: ['stdlib.h', 'string.h', 'stdio.h', 'math.h'], ans: 2, exp: 'Standard I/O functions are declared in <stdio.h>.' },
+      { diff: 'Medium', q: 'What is the output of printf("%d", 7 / 2); in C?', options: ['3.5', '3', '4', '2'], ans: 1, exp: 'Dividing two integers performs integer division, truncating .5 to yield 3.' },
+      { diff: 'Medium', q: 'What does sizeof(char) always evaluate to in standard C?', options: ['2', '4', '1', '8'], ans: 2, exp: 'By C standard definition, sizeof(char) is guaranteed to be 1 byte.' },
+      { diff: 'Easy', q: 'Which statement immediately exits the innermost enclosing loop?', options: ['continue', 'break', 'exit', 'skip'], ans: 1, exp: 'break terminates the loop immediately; continue skips to the next iteration.' },
+      { diff: 'Medium', q: 'Which symbol is used to access the value pointed to by a pointer variable ptr?', options: ['&ptr', '*ptr', 'ptr->', '@ptr'], ans: 1, exp: 'The unary * operator dereferences a pointer to access the value at its memory address.' }
+    ]
+  },
+  python: {
+    title: '🐍 Python Programming Practice Assessment',
+    questions: [
+      { diff: 'Easy', q: 'What is the output of print(10 // 3) in Python 3?', options: ['3.33', '3', '1', '4'], ans: 1, exp: '// is the floor division operator, returning the integer quotient 3.' },
+      { diff: 'Easy', q: 'Which keyword is used to define a function in Python?', options: ['func', 'function', 'def', 'lambda_def'], ans: 2, exp: 'Functions in Python are defined using the def keyword.' },
+      { diff: 'Easy', q: 'What is the output of print("Hi" * 3)?', options: ['Hi3', 'Hi Hi Hi', 'HiHiHi', 'TypeError'], ans: 2, exp: 'Multiplying a string by an integer n concatenates n copies of the string.' },
+      { diff: 'Easy', q: 'Which list method adds a single element to the end of a list?', options: ['push()', 'append()', 'add()', 'insertLast()'], ans: 1, exp: 'list.append(x) appends x to the end of the list in-place.' },
+      { diff: 'Easy', q: 'What sequence of numbers does range(4) generate?', options: ['1, 2, 3, 4', '0, 1, 2, 3', '0, 1, 2, 3, 4', '1, 2, 3'], ans: 1, exp: 'range(4) starts at 0 by default and stops before 4.' },
+      { diff: 'Medium', q: 'Which built-in Python collection stores unique, unordered elements?', options: ['list', 'tuple', 'set', 'string'], ans: 2, exp: 'A set automatically eliminates duplicate elements.' },
+      { diff: 'Medium', q: 'What is the output of len("Placement")?', options: ['8', '9', '10', '7'], ans: 1, exp: 'The word "Placement" has 9 characters.' },
+      { diff: 'Medium', q: 'What does [1, 2, 3, 4][-1] return in Python?', options: ['1', '3', '4', 'IndexError'], ans: 2, exp: 'Negative index -1 accesses the last element of a sequence.' }
+    ]
+  },
+  java: {
+    title: '☕ Java Programming Practice Assessment',
+    questions: [
+      { diff: 'Easy', q: 'Which keyword is used to instantiate a new object in Java?', options: ['class', 'new', 'this', 'alloc'], ans: 1, exp: 'The new operator allocates heap memory and invokes the constructor.' },
+      { diff: 'Easy', q: 'What is the valid entry-point method signature for a standalone Java app?', options: ['public void start()', 'public static void main(String[] args)', 'void main()', 'static int main()'], ans: 1, exp: 'The JVM looks for public static void main(String[] args) to begin execution.' },
+      { diff: 'Medium', q: 'Which keyword prevents a variable from being reassigned after initialization?', options: ['static', 'final', 'const', 'private'], ans: 1, exp: 'A final variable can only be assigned once.' },
+      { diff: 'Medium', q: 'Which method should be used to compare the text content of two String objects?', options: ['==', '.equals()', '.compare()', '.match()'], ans: 1, exp: '.equals() compares character content, whereas == compares object references.' },
+      { diff: 'Easy', q: 'Which loop is guaranteed to execute its body at least once?', options: ['for', 'while', 'do-while', 'enhanced for'], ans: 2, exp: 'do-while evaluates its condition after executing the loop body.' },
+      { diff: 'Easy', q: 'Which access modifier makes a member visible to all classes everywhere?', options: ['private', 'protected', 'public', 'package-private'], ans: 2, exp: 'public members have unrestricted visibility across packages.' },
+      { diff: 'Easy', q: 'Which primitive type stores true or false values in Java?', options: ['bool', 'boolean', 'int', 'bit'], ans: 1, exp: 'Java uses the full keyword boolean for true/false values.' },
+      { diff: 'Medium', q: 'Which OOP feature allows a subclass to provide a specific implementation of a superclass method?', options: ['Overloading', 'Overriding', 'Encapsulation', 'Abstraction'], ans: 1, exp: 'Method overriding enables runtime polymorphism in subclasses.' }
+    ]
+  }
+};
+
+let activeCodingLang = null;
+
+function showCodingGuide(lang) {
+  const g = CODING_GUIDES[lang];
+  const panel = document.getElementById('codingGuidePanel');
+  panel.style.display = 'block';
+  panel.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3>${g.title}</h3>
+      <button type="button" class="btn-secondary btn-sm" onclick="document.getElementById('codingGuidePanel').style.display='none'">✕ Hide</button>
+    </div>
+    <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:10px;">${escapeHTML(g.notes)}</p>
+    <pre class="code-editor-area" style="min-height:auto;">${escapeHTML(g.code)}</pre>
+  `;
+}
+
+function loadCodingQuiz(lang) {
+  activeCodingLang = lang;
+  const bank = CODING_QUIZ_BANK[lang];
+  const panel = document.getElementById('codingQuizPanel');
+  panel.style.display = 'block';
+  document.getElementById('codingQuizTitle').textContent = bank.title;
+  document.getElementById('codingQuizSubtitle').textContent = `8 curated questions (${lang.toUpperCase()} only) • Earn +10 XP per correct answer`;
+  document.getElementById('codingQuizSummary').innerHTML = '';
+
+  document.getElementById('codingQuizForm').innerHTML = bank.questions.map((item, idx) => `
+    <div class="quiz-question-card">
+      <div class="quiz-q-meta">
+        <span class="badge-tag" style="background:${item.diff === 'Medium' ? 'var(--warning-soft)' : 'var(--success-soft)'}; color:${item.diff === 'Medium' ? '#b45309' : '#059669'};">${item.diff}</span>
+        <span style="color:var(--muted);">Q${idx + 1} / ${bank.questions.length}</span>
+      </div>
+      <p style="font-weight:700; margin-bottom:10px;">${idx + 1}. ${escapeHTML(item.q)}</p>
+      ${item.options.map((opt, oIdx) => `
+        <label class="quiz-option-label">
+          <input type="radio" name="code_q_${idx}" value="${oIdx}">
+          <span>${escapeHTML(opt)}</span>
+        </label>
+      `).join('')}
+      <div class="explanation-box" id="code_exp_${idx}"></div>
+    </div>
+  `).join('');
+
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function submitCodingQuiz() {
+  if (!activeCodingLang) return;
+  const bank = CODING_QUIZ_BANK[activeCodingLang];
+  let score = 0;
+
+  bank.questions.forEach((item, idx) => {
+    const selected = document.querySelector(`input[name="code_q_${idx}"]:checked`);
+    const expEl = document.getElementById(`code_exp_${idx}`);
+    expEl.classList.add('show');
+
+    if (selected && Number(selected.value) === item.ans) {
+      score++;
+      expEl.className = 'explanation-box show correct';
+      expEl.textContent = `✅ Correct! ${item.exp}`;
+    } else {
+      expEl.className = 'explanation-box show wrong';
+      expEl.textContent = `❌ Answer: ${item.options[item.ans]}. ${item.exp}`;
+    }
+  });
+
+  const xp = Math.max(15, score * 10);
+  logStudyActivity(15, 'Coding', `${activeCodingLang.toUpperCase()} Test (${score}/${bank.questions.length})`, xp);
+  document.getElementById('codingQuizSummary').innerHTML = `
+    <div style="padding:15px; border-radius:12px; background:var(--success-soft); color:#065f46; font-weight:700;">
+      💻 ${activeCodingLang.toUpperCase()} Score: ${score} / ${bank.questions.length} • +15 mins logged &amp; +${xp} XP earned!
+    </div>
+  `;
+}
+
+function resetCodingQuiz() {
+  if (activeCodingLang) loadCodingQuiz(activeCodingLang);
+}
+
+/* Interactive JS Sandbox */
+const SANDBOX_PRESETS = {
+  fibonacci: `// Generate first 10 Fibonacci numbers\nfunction fibonacci(n) {\n  const seq = [0, 1];\n  for (let i = 2; i < n; i++) {\n    seq.push(seq[i - 1] + seq[i - 2]);\n  }\n  return seq;\n}\n\nconsole.log("Fibonacci(10):", fibonacci(10).join(", "));`,
+  palindrome: `// Check if strings are palindromes\nfunction isPalindrome(str) {\n  const clean = str.toLowerCase().replace(/[^a-z0-9]/g, "");\n  return clean === clean.split("").reverse().join("");\n}\n\n["madam", "placement", "Racecar"].forEach(word => {\n  console.log(word, "->", isPalindrome(word));\n});`,
+  secondLargest: `// Find second largest unique number in an array\nconst nums = [14, 45, 22, 45, 89, 67, 89];\nconst uniqueSorted = [...new Set(nums)].sort((a, b) => b - a);\nconsole.log("Array:", nums);\nconsole.log("Second Largest:", uniqueSorted[1]);`,
+  prime: `// Print all prime numbers up to 30\nconst primes = [];\nfor (let n = 2; n <= 30; n++) {\n  let isPrime = true;\n  for (let d = 2; d * d <= n; d++) {\n    if (n % d === 0) { isPrime = false; break; }\n  }\n  if (isPrime) primes.push(n);\n}\nconsole.log("Primes <= 30:", primes.join(", "));`
+};
+
+function loadSandboxPreset() {
+  const key = document.getElementById('sandboxPresetSelect').value;
+  document.getElementById('sandboxCodeInput').value = SANDBOX_PRESETS[key];
+}
+
+function runSandboxCode() {
+  const code = document.getElementById('sandboxCodeInput').value;
+  const outputEl = document.getElementById('sandboxConsoleOutput');
+  const logs = [];
+
+  const customConsole = {
+    log: (...args) => logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ')),
+    warn: (...args) => logs.push('[WARN] ' + args.join(' ')),
+    error: (...args) => logs.push('[ERR] ' + args.join(' '))
+  };
+
+  try {
+    const runner = new Function('console', code);
+    const result = runner(customConsole);
+    if (result !== undefined) logs.push('→ Return: ' + String(result));
+    outputEl.style.color = '#34d399';
+    outputEl.textContent = logs.length ? logs.join('\n') : '(Executed successfully with no console output)';
+  } catch (err) {
+    outputEl.style.color = '#f87171';
+    outputEl.textContent = `Runtime Error: ${err.message}`;
+  }
+}
+
+function clearSandboxOutput() {
+  const outputEl = document.getElementById('sandboxConsoleOutput');
+  outputEl.style.color = '#34d399';
+  outputEl.textContent = 'Console cleared.';
+}
+
+/* ============================================================================
+   8. TECHNICAL FLASHCARDS & SYLLABUS CHECKLIST
+   ============================================================================ */
+const FLASHCARDS_DATA = [
+  { topic: 'DBMS & SQL', q: 'What is Database Normalization?', a: 'Organizing tables to minimize data redundancy and dependency (1NF: atomic values, 2NF: no partial dependency, 3NF: no transitive dependency).' },
+  { topic: 'DBMS & SQL', q: 'Difference between INNER JOIN and LEFT JOIN?', a: 'INNER JOIN returns only matching rows in both tables; LEFT JOIN returns all rows from the left table plus matched rows from the right.' },
+  { topic: 'DBMS & SQL', q: 'What are ACID properties in transactions?', a: 'Atomicity (all or nothing), Consistency (valid state transitions), Isolation (concurrent independence), Durability (committed data persists).' },
+  { topic: 'Data Structures', q: 'Stack vs Queue: How do they differ?', a: 'Stack follows LIFO (Last-In, First-Out — e.g. function call stack). Queue follows FIFO (First-In, First-Out — e.g. task scheduling).' },
+  { topic: 'Data Structures', q: 'Time complexity of Binary Search?', a: 'O(log n) worst/average case and O(1) best case, provided the input array is already sorted.' },
+  { topic: 'Data Structures', q: 'Array vs Linked List memory layout?', a: 'Arrays store elements in contiguous memory with O(1) index access; Linked Lists use non-contiguous nodes with pointers and O(1) head insertion.' },
+  { topic: 'Web & OS', q: 'Process vs Thread in Operating Systems?', a: 'A Process is an independent program in execution with its own memory space; a Thread is a lightweight execution unit sharing process memory.' },
+  { topic: 'Web & OS', q: 'What is Deadlock and its 4 conditions?', a: 'Processes waiting indefinitely for resources: Mutual Exclusion, Hold & Wait, No Preemption, and Circular Wait.' },
+  { topic: 'Web & OS', q: 'HTTP GET vs POST request methods?', a: 'GET retrieves data via URL parameters and is idempotent; POST sends payload data in the request body to create or update resources.' }
+];
+
+const SYLLABUS_TOPICS = [
+  'SQL Normalization (1NF–3NF)',
+  'SQL Joins, Group By & Subqueries',
+  'ACID Transactions & Indexing',
+  'Arrays vs Linked Lists',
+  'Stacks, Queues & Hash Maps',
+  'Trees, Graphs & Sorting Algorithms',
+  'OOP Four Pillars (Encapsulation, Inheritance, Polymorphism, Abstraction)',
+  'OS Processes, Threads & Deadlocks',
+  'HTTP, REST APIs & Browser Rendering'
+];
+
+let activeFlashcardTopic = 'All';
+
+function renderFlashcards() {
+  const grid = document.getElementById('flashcardGrid');
+  const cards = activeFlashcardTopic === 'All'
+    ? FLASHCARDS_DATA
+    : FLASHCARDS_DATA.filter(c => c.topic === activeFlashcardTopic);
+
+  grid.innerHTML = cards.map(c => `
+    <div class="flashcard" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge-tag">${escapeHTML(c.topic)}</span>
+            <span style="font-size:11px; color:var(--muted);">Click to flip ↻</span>
+          </div>
+          <p style="font-weight:700; font-size:15px; color:var(--ink);">${escapeHTML(c.q)}</p>
+          <small style="color:var(--muted);">Front • Question</small>
+        </div>
+        <div class="flashcard-back">
+          <span style="font-size:11px; text-transform:uppercase; letter-spacing:1px; opacity:0.85;">Answer</span>
+          <p style="font-size:13.5px; line-height:1.55;">${escapeHTML(c.a)}</p>
+          <small style="opacity:0.8;">Click to flip back ↺</small>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderSyllabusChecklist() {
+  const mastered = new Set(readStore(STORAGE_KEYS.MASTERED, []));
+  const container = document.getElementById('syllabusChecklist');
+
+  container.innerHTML = SYLLABUS_TOPICS.map(topic => {
+    const isDone = mastered.has(topic);
+    return `
+      <label class="checklist-item ${isDone ? 'done' : ''}">
+        <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleSyllabusTopic('${escapeHTML(topic)}', this.checked)">
+        <span>${escapeHTML(topic)}</span>
+      </label>
+    `;
+  }).join('');
+
+  document.getElementById('techReadinessBadge').textContent = `Readiness: ${mastered.size} / ${SYLLABUS_TOPICS.length} Mastered`;
+}
+
+function toggleSyllabusTopic(topic, checked) {
+  const mastered = new Set(readStore(STORAGE_KEYS.MASTERED, []));
+  if (checked) {
+    mastered.add(topic);
+    addXP(15, 'Topic Mastered');
+  } else {
+    mastered.delete(topic);
+  }
+  writeStore(STORAGE_KEYS.MASTERED, [...mastered]);
+  renderSyllabusChecklist();
+  renderDashboard();
+}
+
+document.getElementById('flashcardFilterPills').addEventListener('click', e => {
+  const btn = e.target.closest('.pill-btn');
+  if (!btn) return;
+  document.querySelectorAll('#flashcardFilterPills .pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFlashcardTopic = btn.dataset.topic;
+  renderFlashcards();
+});
+
+/* ============================================================================
+   9. INTERVIEW PREPARATION STUDIO
+   ============================================================================ */
+const INTERVIEW_QUESTIONS = [
+  { id: 'iq1', type: 'HR', q: 'Tell me about yourself.', tip: 'Present-Past-Future formula: Current degree & skills → Key project/internship → Why you are excited about this role.' },
+  { id: 'iq2', type: 'HR', q: 'What are your greatest strengths and one area of improvement?', tip: 'Back strengths with a concrete project example. Frame your improvement area with active steps you are taking.' },
+  { id: 'iq3', type: 'HR', q: 'Why should we hire you over other candidates?', tip: 'Highlight your problem-solving mindset, adaptability, foundational CS knowledge, and alignment with the company culture.' },
+  { id: 'iq4', type: 'Technical', q: 'Walk me through your favorite project on your resume.', tip: 'Explain the problem statement, architecture/tech stack chosen, one tough bug you solved, and measurable impact.' },
+  { id: 'iq5', type: 'Technical', q: 'How do you approach debugging a slow or failing application?', tip: 'Reproduce reliably → Check logs/inputs → Isolate bottleneck (DB query vs loop vs network) → Verify fix with edge cases.' }
+];
+
+let interviewTimerInterval = null;
+let interviewSecondsLeft = 120;
+
+function toggleInterviewTimer() {
+  const btn = document.getElementById('interviewTimerBtn');
+  if (interviewTimerInterval) {
+    clearInterval(interviewTimerInterval);
+    interviewTimerInterval = null;
+    btn.textContent = '▶ Resume Timer';
+    return;
+  }
+  btn.textContent = '⏸ Pause';
+  interviewTimerInterval = setInterval(() => {
+    interviewSecondsLeft--;
+    document.getElementById('interviewTimerText').textContent = formatSeconds(interviewSecondsLeft);
+    if (interviewSecondsLeft <= 0) {
+      clearInterval(interviewTimerInterval);
+      interviewTimerInterval = null;
+      btn.textContent = '▶ Start 2m Timer';
+      showToast('2-minute speaking window completed!', 'info');
+    }
+  }, 1000);
+}
+
+function resetInterviewTimer() {
+  clearInterval(interviewTimerInterval);
+  interviewTimerInterval = null;
+  interviewSecondsLeft = 120;
+  document.getElementById('interviewTimerText').textContent = '02:00';
+  document.getElementById('interviewTimerBtn').textContent = '▶ Start 2m Timer';
+}
+
+function renderInterviewStudio() {
+  const saved = readStore(STORAGE_KEYS.INTERVIEW, {});
+  const container = document.getElementById('interviewQuestionsList');
+
+  container.innerHTML = INTERVIEW_QUESTIONS.map((item, idx) => {
+    const entry = saved[item.id] || { note: '', rating: 'Needs Practice' };
+    return `
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <span class="badge-tag">${item.type} Question #${idx + 1}</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:12px; color:var(--muted);">Confidence:</span>
+            <select onchange="saveInterviewNote('${item.id}', null, this.value)" style="width:auto; margin:0; padding:5px 10px; font-size:12px;">
+              <option ${entry.rating === 'Needs Practice' ? 'selected' : ''}>Needs Practice</option>
+              <option ${entry.rating === 'Good' ? 'selected' : ''}>Good</option>
+              <option ${entry.rating === 'Interview Ready' ? 'selected' : ''}>Interview Ready</option>
+            </select>
+          </div>
+        </div>
+        <h3>${escapeHTML(item.q)}</h3>
+        <p style="font-size:13px; color:var(--primary); background:var(--primary-soft); padding:10px 14px; border-radius:10px; margin-bottom:12px;">
+          💡 <strong>Structure Tip:</strong> ${escapeHTML(item.tip)}
+        </p>
+        <label for="note_${item.id}">Your Personal Talking Points (Auto-saved)</label>
+        <textarea id="note_${item.id}" rows="2" placeholder="Draft your bullet points here..." onchange="saveInterviewNote('${item.id}', this.value, null)">${escapeHTML(entry.note)}</textarea>
+      </div>
+    `;
+  }).join('');
+}
+
+function saveInterviewNote(id, noteVal, ratingVal) {
+  const saved = readStore(STORAGE_KEYS.INTERVIEW, {});
+  const current = saved[id] || { note: '', rating: 'Needs Practice' };
+  if (noteVal !== null) current.note = noteVal;
+  if (ratingVal !== null) current.rating = ratingVal;
+  saved[id] = current;
+  writeStore(STORAGE_KEYS.INTERVIEW, saved);
+  showToast('Interview prep note saved!', 'success');
+}
+
+/* ============================================================================
+   10. LIVE RESUME BUILDER
+   ============================================================================ */
+function updateResumePreview() {
+  const accent = document.getElementById('resumeAccentColor').value;
+  const sheet = document.getElementById('resumeSheet');
+  sheet.style.setProperty('--resume-accent', accent);
+
+  document.getElementById('prevResName').textContent = document.getElementById('resName').value || 'Your Name';
+  document.getElementById('prevResRole').textContent = document.getElementById('resRole').value || 'Target Role';
+  document.getElementById('prevResEmail').textContent = document.getElementById('resEmail').value || 'email@example.com';
+  document.getElementById('prevResPhone').textContent = document.getElementById('resPhone').value || '+91 00000 00000';
+  document.getElementById('prevResLinks').textContent = document.getElementById('resLinks').value || '';
+  document.getElementById('prevResEducation').textContent = document.getElementById('resEducation').value;
+  document.getElementById('prevResSkills').textContent = document.getElementById('resSkills').value;
+  document.getElementById('prevResProjects').textContent = document.getElementById('resProjects').value;
+  document.getElementById('prevResAchievements').textContent = document.getElementById('resAchievements').value;
+}
+
+/* ============================================================================
+   11. COMPANIES TRACKER, NOTIFICATIONS & STUDY MATERIALS
+   ============================================================================ */
+const COMPANIES_DATA = [
+  { id: 'tcs', name: 'TCS (Ninja / Digital)', pkg: '3.6 – 7.0 LPA', pattern: 'NQT Foundation + Coding (2 Qs) + TR/HR', eligibility: '60% throughout, No active backlogs' },
+  { id: 'infosys', name: 'Infosys (SE / DSE)', pkg: '3.6 – 6.25 LPA', pattern: 'Reasoning + Technical Ability + Pseudo-code', eligibility: '60% in 10th/12th, 6.0+ CGPA' },
+  { id: 'wipro', name: 'Wipro Elite NTH', pkg: '3.5 – 6.5 LPA', pattern: 'Aptitude + Essay Writing + 2 Coding Problems', eligibility: '60% throughout academics' },
+  { id: 'accenture', name: 'Accenture ASE / AASE', pkg: '4.5 – 6.5 LPA', pattern: 'Cognitive + Technical + Coding + Communication', eligibility: 'All streams, 6.5+ CGPA' },
+  { id: 'cognizant', name: 'Cognizant GenC / Next', pkg: '4.0 – 6.75 LPA', pattern: 'Aptitude + SQL/Coding + Technical Interview', eligibility: '60% throughout, strong CS basics' }
+];
+
+function renderCompanies() {
+  const statuses = readStore(STORAGE_KEYS.COMPANIES, {});
+  const grid = document.getElementById('companiesGrid');
+
+  grid.innerHTML = COMPANIES_DATA.map(c => {
+    const st = statuses[c.id] || 'Not Applied';
+    const badgeColor = st === 'Shortlisted' ? 'var(--success-soft); color:#059669'
+      : st === 'Applied' ? 'var(--primary-soft); color:var(--primary)'
+      : 'var(--surface-alt); color:var(--muted)';
+
+    return `
+      <div class="card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="badge-tag" style="background:${badgeColor};">${st}</span>
+            <strong style="font-size:12.5px; color:var(--success);">${c.pkg}</strong>
+          </div>
+          <h3>${escapeHTML(c.name)}</h3>
+          <p style="margin-bottom:6px;"><strong>Pattern:</strong> ${escapeHTML(c.pattern)}</p>
+          <p style="font-size:12.5px;"><strong>Eligibility:</strong> ${escapeHTML(c.eligibility)}</p>
+        </div>
+        <div>
+          <label style="font-size:11.5px; margin-bottom:4px;">Application Status</label>
+          <select onchange="updateCompanyStatus('${c.id}', this.value)" style="margin:0; padding:8px 10px; font-size:13px;">
+            <option ${st === 'Not Applied' ? 'selected' : ''}>Not Applied</option>
+            <option ${st === 'Applied' ? 'selected' : ''}>Applied</option>
+            <option ${st === 'Shortlisted' ? 'selected' : ''}>Shortlisted</option>
+          </select>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateCompanyStatus(id, status) {
+  const statuses = readStore(STORAGE_KEYS.COMPANIES, {});
+  statuses[id] = status;
+  writeStore(STORAGE_KEYS.COMPANIES, statuses);
+  renderCompanies();
+  showToast(`Updated status to "${status}".`, 'success');
+}
+
+const NOTIFICATIONS_DATA = [
+  { type: 'Drive', title: 'TCS NQT National Qualifier Registration Open', date: '2 days ago', desc: 'Complete profile verification and practice Quantitative + Coding sections.' },
+  { type: 'Drive', title: 'Infosys Campus Recruitment Assessment Window', date: '3 days ago', desc: 'Focus on pseudo-code tracing, syllogisms, and data interpretation.' },
+  { type: 'Workshop', title: 'ATS Resume & LinkedIn Optimization Clinic', date: '5 days ago', desc: 'Use the Resume Builder tab to prepare a 1-page PDF before Friday.' },
+  { type: 'Workshop', title: 'All-India Weekly Aptitude & Coding Mock Test', date: '1 week ago', desc: 'Attempt the 10-minute timed Aptitude Quiz to benchmark your speed.' }
+];
+
+let activeNotifType = 'All';
+
+function renderNotifications() {
+  const items = activeNotifType === 'All'
+    ? NOTIFICATIONS_DATA
+    : NOTIFICATIONS_DATA.filter(n => n.type === activeNotifType);
+
+  document.getElementById('notificationsList').innerHTML = items.map(n => `
+    <div style="padding:14px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+      <div>
+        <span class="badge-tag" style="margin-bottom:5px;">${n.type}</span>
+        <h4 style="font-size:15px; color:var(--ink);">${escapeHTML(n.title)}</h4>
+        <p style="font-size:13px; color:var(--muted);">${escapeHTML(n.desc)}</p>
+      </div>
+      <small style="color:var(--muted); white-space:nowrap;">${n.date}</small>
+    </div>
+  `).join('');
+}
+
+document.getElementById('notifFilterPills').addEventListener('click', e => {
+  const btn = e.target.closest('.pill-btn');
+  if (!btn) return;
+  document.querySelectorAll('#notifFilterPills .pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeNotifType = btn.dataset.type;
+  renderNotifications();
+});
+
+const MATERIALS_DATA = [
+  { title: 'Python Programming Guide', cat: 'Programming', desc: 'Data structures, list comprehensions, OOP, and standard library essentials.' },
+  { title: 'C Pointers & Memory Handbook', cat: 'Programming', desc: 'Pointers, arrays, dynamic allocation, and bitwise operators for technical rounds.' },
+  { title: 'Java OOP & Collections Cheatsheet', cat: 'Programming', desc: 'Interfaces, ArrayList, HashMap, exception handling, and multithreading.' },
+  { title: 'SQL Queries & Normalization Notes', cat: 'Web & DB', desc: 'Joins, subqueries, window functions, ACID properties, and indexing.' },
+  { title: 'HTML5, CSS3 & Modern JavaScript', cat: 'Web & DB', desc: 'Responsive layouts, DOM manipulation, async/await, and REST APIs.' },
+  { title: 'Quantitative Aptitude Handbook', cat: 'Aptitude', desc: 'Shortcut formulas for percentages, profit/loss, ratios, time-work, and SI/CI.' }
+];
+
+let activeMaterialCat = 'All';
+
+function renderMaterials() {
+  const query = document.getElementById('materialSearchInput').value.trim().toLowerCase();
+  const bookmarks = new Set(readStore(STORAGE_KEYS.BOOKMARKS, []));
+
+  const filtered = MATERIALS_DATA.filter(m => {
+    const matchesSearch = m.title.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query);
+    if (!matchesSearch) return false;
+    if (activeMaterialCat === 'Bookmarked') return bookmarks.has(m.title);
+    if (activeMaterialCat !== 'All') return m.cat === activeMaterialCat;
+    return true;
+  });
+
+  const grid = document.getElementById('materialsGrid');
+  if (filtered.length === 0) {
+    grid.innerHTML = `<p style="color:var(--muted); font-size:14px;">No study materials match your current filter.</p>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(m => {
+    const isSaved = bookmarks.has(m.title);
+    return `
+      <div class="card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="badge-tag">${escapeHTML(m.cat)}</span>
+            <button type="button" class="btn-secondary btn-sm" onclick="toggleBookmark('${escapeHTML(m.title)}')">
+              ${isSaved ? '⭐ Saved' : '☆ Bookmark'}
+            </button>
+          </div>
+          <h3>${escapeHTML(m.title)}</h3>
+          <p>${escapeHTML(m.desc)}</p>
+        </div>
+        <button type="button" class="btn-sm" onclick="logStudyActivity(20, '${m.cat === 'Aptitude' ? 'Aptitude' : 'Technical'}', 'Studied ${escapeHTML(m.title)}', 20)">
+          ✓ Mark 20m Studied (+20 XP)
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleBookmark(title) {
+  const bookmarks = new Set(readStore(STORAGE_KEYS.BOOKMARKS, []));
+  if (bookmarks.has(title)) {
+    bookmarks.delete(title);
+    showToast('Removed from bookmarks.', 'info');
+  } else {
+    bookmarks.add(title);
+    showToast('Added to bookmarked resources!', 'success');
+  }
+  writeStore(STORAGE_KEYS.BOOKMARKS, [...bookmarks]);
+  renderMaterials();
+}
+
+document.getElementById('materialFilterPills').addEventListener('click', e => {
+  const btn = e.target.closest('.pill-btn');
+  if (!btn) return;
+  document.querySelectorAll('#materialFilterPills .pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeMaterialCat = btn.dataset.cat;
+  renderMaterials();
+});
+
+/* ============================================================================
+   12. REGISTRATION, CONTACT & SETTINGS
+   ============================================================================ */
+function submitRegistration(e) {
+  e.preventDefault();
+  const name = document.getElementById('regFullName').value.trim();
+  const dept = document.getElementById('regDept').value;
+  document.getElementById('registrationConfirmation').innerHTML = `
+    <div style="padding:14px; border-radius:10px; background:var(--success-soft); color:#065f46; font-weight:600;">
+      ✅ Registration recorded for <strong>${escapeHTML(name)}</strong> (${escapeHTML(dept)}). Placement alerts enabled!
+    </div>
+  `;
+  addXP(25, 'Placement Registration');
+}
+
+function submitContactForm(e) {
+  e.preventDefault();
+  document.getElementById('contactForm').reset();
+  showToast('Your message has been sent to the Placement Cell!', 'success');
+}
+
+function applySettingsUI() {
+  const settings = readStore(STORAGE_KEYS.SETTINGS, { name: 'Student', dailyGoal: 120, theme: 'light' });
+  document.body.classList.remove('theme-blue', 'theme-dark');
+  if (settings.theme === 'blue') document.body.classList.add('theme-blue');
+  if (settings.theme === 'dark') document.body.classList.add('theme-dark');
+
+  document.getElementById('setDisplayName').value = settings.name || 'Student';
+  document.getElementById('setDailyGoal').value = settings.dailyGoal || 120;
+  document.getElementById('setTheme').value = settings.theme || 'light';
+
+  document.getElementById('userProfileChip').textContent = `🎓 ${settings.name || 'Student'}`;
+  document.getElementById('heroStudentName').textContent = settings.name || 'Student';
+}
+
+function saveSettings() {
+  const name = document.getElementById('setDisplayName').value.trim() || 'Student';
+  const dailyGoal = Math.max(15, Number(document.getElementById('setDailyGoal').value || 120));
+  const theme = document.getElementById('setTheme').value;
+
+  writeStore(STORAGE_KEYS.SETTINGS, { name, dailyGoal, theme });
+  applySettingsUI();
+  renderDashboard();
+  showToast('Portal preferences saved!', 'success');
+}
+
+function exportPortalData() {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    settings: readStore(STORAGE_KEYS.SETTINGS, {}),
+    studyLogs: readStore(STORAGE_KEYS.LOGS, []),
+    xp: readStore(STORAGE_KEYS.XP, 0),
+    masteredTopics: readStore(STORAGE_KEYS.MASTERED, []),
+    companyStatuses: readStore(STORAGE_KEYS.COMPANIES, {})
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Smart_Student_Portal_Progress_${getTodayISO()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Progress JSON downloaded!', 'success');
+}
+
+function resetDemoData() {
+  seedRealisticDemoData(true);
+  applySettingsUI();
+  updateGamificationUI();
+  renderDashboard();
+  renderSyllabusChecklist();
+  renderMaterials();
+  showToast('Demo study data has been restored.', 'info');
+}
+
+/* ============================================================================
+   13. INITIALIZATION ON WINDOW LOAD
+   ============================================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  // Wire sidebar navigation clicks
+  document.querySelectorAll('#sidebarNav a[data-view]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      navigateTo(link.dataset.view);
+    });
+  });
+
+  setupQuickSearch();
+  renderAptitudeQuiz();
+  loadSandboxPreset();
+  renderFlashcards();
+  renderSyllabusChecklist();
+  renderInterviewStudio();
+  updateResumePreview();
+  renderCompanies();
+  renderNotifications();
+  renderMaterials();
+
+  // Check if user already has an active session
+  const auth = readStore(STORAGE_KEYS.AUTH, { loggedIn: false });
+  if (auth && auth.loggedIn) {
+    seedRealisticDemoData(false);
+    enterPortal();
+  }
+});
+</script>
+</body>
+</html>
